@@ -11,49 +11,89 @@
     <!--Titulo-->
     <link href="https://fonts.googleapis.com/css2?family=Bungee&display=swap" rel="stylesheet">
 
-    <link rel="stylesheet" href="css/styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <script>
+    fetch('css/styles.css')
+        .then((res) => res.text())
+        .then((css) => {
+        const style = document.createElement('style');
+        style.type = 'text/tailwindcss';
+        style.textContent = css;
+        document.head.appendChild(style);
+        });
+    </script>
     
     
 </head>
 <body class="bg-bg text-text font-sans antialiased">
-  <header
-    class="sticky top-0 z-50 flex h-20 items-center justify-between border border-white/10 bg-bg/80 backdrop-blur md:rounded-b-2xl">
-    <div class="flex items-center gap-4 px-6 sm:px-10 lg:px-20">
-      <img
-        src=""
-        alt="Logo de Iguana Bank"
-        class="h-10 w-10 brightness-0 invert sm:h-12 sm:w-12"/>
+  <<header class="group sticky top-0 z-50 border border-white/10 bg-bg/80 backdrop-blur md:rounded-b-2xl">
+
+  <input type="checkbox" id="menu-toggle" class="sr-only" aria-label="Abrir o cerrar menú" />
+
+  <div class="flex h-20 items-center justify-between">
+
+    <div class="flex items-center gap-3 px-6 sm:px-10 lg:px-20">
+      <img src="assets/SVG/naturaleza.svg" alt="" class="h-10 w-10 brightness-0 invert sm:h-12 sm:w-12" />
       <a href="#home" class="text-2xl font-black text-accent transition-colors duration-300 hover:text-white">
-        Iguana
-        <span class="text-sm font-bold text-text">Bank</span>
+        Iguana <span class="text-sm font-bold text-text">Bank</span>
       </a>
     </div>
 
-    <nav
-      class="hidden flex-1 items-center justify-end gap-7 pl-6 text-sm font-medium lg:flex">
-      <a href="#about" class="border-b-2 border-transparent pb-1.5 font-semibold text-muted transition-colors hover:border-accent hover:text-accent">
-        Nosotros
-      </a>
-      <a href="#products" class="border-b-2 border-transparent pb-1.5 font-semibold text-muted transition-colors hover:border-accent hover:text-accent">
-        Productos
-      </a>
-      <a href="#benefits" class="border-b-2 border-transparent pb-1.5 font-semibold text-muted transition-colors hover:border-accent hover:text-accent">
-        Beneficios
-      </a>
+    <nav aria-label="Principal" class="hidden flex-1 items-center justify-end gap-7 text-sm font-medium lg:flex">
+      <a href="#about" class="border-b-2 border-transparent pb-1.5 font-semibold text-muted transition-colors hover:border-accent hover:text-accent">Nosotros</a>
+      <a href="#products" class="border-b-2 border-transparent pb-1.5 font-semibold text-muted transition-colors hover:border-accent hover:text-accent">Productos</a>
+      <a href="#benefits" class="border-b-2 border-transparent pb-1.5 font-semibold text-muted transition-colors hover:border-accent hover:text-accent">Beneficios</a>
 
       <div class="flex h-20">
-        <a href="pages/register.html" class="flex items-center bg-accent px-6 font-semibold text-on-accent transition-opacity hover:opacity-90">
-          Registrarse
-        </a>
-        <a href="pages/login.html" class="flex items-center bg-surface px-6 font-semibold text-text transition-colors hover:bg-surface/70">
-          Iniciar Sesión
-        </a>
+        <a href="pages/register.html" class="flex items-center bg-accent px-6 font-semibold text-on-accent transition-opacity hover:opacity-90">Registrarse</a>
+        <a href="pages/login.html" class="flex items-center bg-surface px-6 font-semibold text-text transition-colors hover:bg-surface/70">Iniciar Sesión</a>
       </div>
     </nav>
-  </header>
+
+    <label
+      for="menu-toggle"
+      class="mr-6 grid size-11 cursor-pointer place-items-center rounded-full text-text transition-colors hover:bg-surface group-has-focus-visible:outline-2 group-has-focus-visible:outline-accent sm:mr-10 lg:hidden"
+    >
+      <span class="sr-only">Menú</span>
+      <svg class="size-6 group-has-checked:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+        <path d="M4 7h16M4 12h16M4 17h16" />
+      </svg>
+      <svg class="hidden size-6 group-has-checked:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+        <path d="M6 6l12 12M18 6L6 18" />
+      </svg>
+    </label>
+  </div>
+
+  <nav
+    aria-label="Menú móvil"
+    class="absolute inset-x-0 top-full hidden border-t border-white/10 bg-bg px-6 py-6 group-has-checked:block sm:px-10 md:rounded-b-2xl lg:group-has-checked:hidden"
+  >
+    <ul class="flex flex-col gap-1 text-base font-semibold">
+      <li><a href="#about" class="block rounded-xl px-4 py-3 text-muted transition-colors hover:bg-surface hover:text-accent">Nosotros</a></li>
+      <li><a href="#products" class="block rounded-xl px-4 py-3 text-muted transition-colors hover:bg-surface hover:text-accent">Productos</a></li>
+      <li><a href="#benefits" class="block rounded-xl px-4 py-3 text-muted transition-colors hover:bg-surface hover:text-accent">Beneficios</a></li>
+    </ul>
+
+    <div class="mt-4 flex flex-col gap-3 border-t border-white/10 pt-6 sm:flex-row">
+      <a href="pages/register.html" class="rounded-pill bg-accent px-6 py-3 text-center font-semibold text-on-accent transition-opacity hover:opacity-90 sm:flex-1">Registrarse</a>
+      <a href="pages/login.html" class="rounded-pill bg-surface px-6 py-3 text-center font-semibold text-text transition-colors hover:bg-surface/70 sm:flex-1">Iniciar Sesión</a>
+    </div>
+  </nav>
+</header>
 </body>
     <main>
-
+         <section id="home" class="bg-linear-to-br from-surface via-bg to-bg px-6 py-24 text-center sm:px-10 md:py-40 lg:px-20">
+    <h1 class="mb-6 text-4xl leading-tight font-bold md:text-6xl">
+      <span class="block">Pon tu dinero a crecer al</span>
+      <span class="text-accent">sol.</span>
+    </h1>
+    <p class="mx-auto mb-10 max-w-xl text-base text-muted md:text-lg">
+      Tener tu plata quieta es perder valor. Aquí tus ahorros generan rendimientos diarios con disponibilidad inmediata, cero papeleo y el control total en tu celular.
+    </p>
+    <a href="#products" class="inline-block rounded-pill bg-accent px-8 py-3 text-sm font-bold text-on-accent transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">
+      Conoce más
+    </a>
+  </section>
     </main>
 </body>
 <footer>
