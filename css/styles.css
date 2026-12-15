@@ -1,0 +1,34 @@
+:root {
+  --color-primary: #E6FF00;
+  --color-secondary: #121622;
+  --color-tertiary: #2B3550;
+  --color-accent: #E6FF00;
+
+  --color-success: #00B37A;
+  --color-warning: #F39600;
+  --color-error: #CD1900;
+  --color-info: #0091D4;
+
+  --color-white: #FFFFFF;
+  --color-gray-100: #F0F1F0;
+  --color-gray-200: #DFE2E7;
+  --color-gray-300: #AAB2C0;
+  --color-gray-400: #667A99;
+  --color-gray-500: #2B3550;
+  --color-gray-600: #121622;
+
+  --background: var(--color-white);
+  --foreground: var(--color-secondary);
+
+  --surface: var(--color-gray-100);
+  --surface-dark: var(--color-tertiary);
+
+  --text-primary: var(--color-secondary);
+  --text-secondary: var(--color-gray-400);
+  --text-inverse: var(--color-white);
+
+  --button-primary: var(--color-primary);
+  --button-primary-text: var(--color-secondary);
+
+  --border-color: var(--color-gray-200);
+}
