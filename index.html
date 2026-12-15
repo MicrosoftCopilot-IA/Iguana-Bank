@@ -26,7 +26,7 @@
     
 </head>
 <body class="bg-bg text-text font-sans antialiased">
-  <<header class="group sticky top-0 z-50 border border-white/10 bg-bg/80 backdrop-blur md:rounded-b-2xl">
+  <header class="group sticky top-0 z-50 border border-white/10 bg-bg/80 backdrop-blur md:rounded-b-2xl">
 
   <input type="checkbox" id="menu-toggle" class="sr-only" aria-label="Abrir o cerrar menú" />
 
@@ -82,17 +82,74 @@
 </header>
 </body>
     <main>
-         <section id="home" class="bg-linear-to-br from-surface via-bg to-bg px-6 py-24 text-center sm:px-10 md:py-40 lg:px-20">
-    <h1 class="mb-6 text-4xl leading-tight font-bold md:text-6xl">
-      <span class="block">Pon tu dinero a crecer al</span>
-      <span class="text-accent">sol.</span>
-    </h1>
-    <p class="mx-auto mb-10 max-w-xl text-base text-muted md:text-lg">
-      Tener tu plata quieta es perder valor. Aquí tus ahorros generan rendimientos diarios con disponibilidad inmediata, cero papeleo y el control total en tu celular.
-    </p>
-    <a href="#products" class="inline-block rounded-pill bg-accent px-8 py-3 text-sm font-bold text-on-accent transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">
-      Conoce más
-    </a>
+        <section id="home" class="bg-linear-to-br from-surface via-bg to-bg px-6 py-24 text-center sm:px-10 md:py-40 lg:px-20">
+            <h1 class="mb-6 text-4xl leading-tight font-bold md:text-6xl">
+                <span class="block">Pon tu dinero a crecer al</span>
+                <span class="text-accent">sol.</span>
+            </h1>
+            <p class="mx-auto mb-10 max-w-xl text-base text-muted md:text-lg">
+            Tener tu plata quieta es perder valor. Aquí tus ahorros generan rendimientos diarios con disponibilidad inmediata, cero papeleo y el control total en tu celular.
+            </p>
+            <a href="#products" class="inline-block rounded-pill bg-accent px-8 py-3 text-sm font-bold text-on-accent transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">
+            Conoce más
+            </a>
+        </section>
+
+        
+         <section id="about" class="scroll-mt-24 px-6 py-20 sm:px-10 lg:px-20">
+    <header class="mx-auto max-w-3xl text-center">
+      <p class="mb-3 text-sm font-semibold text-accent">Nosotros</p>
+      <h2 class="mb-4 text-3xl font-bold md:text-4xl">La calma absoluta en el mundo financiero.</h2>
+      <p class="text-muted">Durante décadas, los bancos tradicionales hicieron que manejar tu propio dinero fuera lento, costoso y estresante. Nacimos para demostrar que tu plata puede crecer con total agilidad mientras tú mantienes la tranquilidad absoluta.</p>
+    </header>
+
+    <div class="mx-auto mt-12 max-w-3xl">
+      <div class="flex snap-x snap-mandatory overflow-x-auto scroll-smooth rounded-card border border-white/10 bg-surface">
+
+        <article id="slide-1" class="relative flex min-w-full snap-center items-center px-14 py-10">
+          <a href="#slide-4" aria-label="Anterior" class="absolute top-1/2 left-3 grid size-8 -translate-y-1/2 place-items-center rounded-full bg-bg text-white transition-colors hover:text-accent">❮</a>
+          <div>
+            <h3 class="text-lg font-bold text-accent">01. Adaptabilidad sin fricciones</h3>
+            <p class="mt-2 text-sm text-muted">No te pedimos que te ajustes a horarios de oficina ni a trámites de papel. Somos un banco 100% digital que evoluciona contigo y vive en tu celular, disponible 24/7 donde estés.</p>
+          </div>
+          <a href="#slide-2" aria-label="Siguiente" class="absolute top-1/2 right-3 grid size-8 -translate-y-1/2 place-items-center rounded-full bg-bg text-white transition-colors hover:text-accent">❯</a>
+        </article>
+
+        <article id="slide-2" class="relative flex min-w-full snap-center items-center px-14 py-10">
+          <a href="#slide-1" aria-label="Anterior" class="absolute top-1/2 left-3 grid size-8 -translate-y-1/2 place-items-center rounded-full bg-bg text-white transition-colors hover:text-accent">❮</a>
+          <div>
+            <h3 class="text-lg font-bold text-accent">02. Agilidad con serenidad</h3>
+            <p class="mt-2 text-sm text-muted">Inspirados en la naturaleza de la iguana: reflejos rápidos para mover tu dinero al instante, pero con la calma de saber que tus ahorros trabajan solos y están protegidos.</p>
+          </div>
+          <a href="#slide-3" aria-label="Siguiente" class="absolute top-1/2 right-3 grid size-8 -translate-y-1/2 place-items-center rounded-full bg-bg text-white transition-colors hover:text-accent">❯</a>
+        </article>
+
+        <article id="slide-3" class="relative flex min-w-full snap-center items-center px-14 py-10">
+          <a href="#slide-2" aria-label="Anterior" class="absolute top-1/2 left-3 grid size-8 -translate-y-1/2 place-items-center rounded-full bg-bg text-white transition-colors hover:text-accent">❮</a>
+          <div>
+            <h3 class="text-lg font-bold text-accent">03. Transparencia radical</h3>
+            <p class="mt-2 text-sm text-muted">Eliminamos las sucursales costosas para devolverle ese valor a tu cuenta. Sin cuotas de manejo, sin cobros sorpresa y sin contratos interminables con letras pequeñas.</p>
+          </div>
+          <a href="#slide-4" aria-label="Siguiente" class="absolute top-1/2 right-3 grid size-8 -translate-y-1/2 place-items-center rounded-full bg-bg text-white transition-colors hover:text-accent">❯</a>
+        </article>
+
+        <article id="slide-4" class="relative flex min-w-full snap-center items-center px-14 py-10">
+          <a href="#slide-3" aria-label="Anterior" class="absolute top-1/2 left-3 grid size-8 -translate-y-1/2 place-items-center rounded-full bg-bg text-white transition-colors hover:text-accent">❮</a>
+          <div>
+            <h3 class="text-lg font-bold text-accent">04. Fresco por fuera, sólido por dentro</h3>
+            <p class="mt-2 text-sm text-muted">Ser un banco relajado con los trámites no significa tomarse tu seguridad a la ligera. Operamos bajo estricta regulación financiera, con protección de depósitos y cifrado de nivel bancario para que tu única preocupación sea decidir en qué invertir tu tiempo.</p>
+          </div>
+          <a href="#slide-1" aria-label="Siguiente" class="absolute top-1/2 right-3 grid size-8 -translate-y-1/2 place-items-center rounded-full bg-bg text-white transition-colors hover:text-accent">❯</a>
+        </article>
+      </div>
+
+      <nav class="mt-4 flex justify-center gap-2" aria-label="Diapositivas">
+        <a href="#slide-1" class="size-2.5 rounded-full bg-accent hover:bg-white"><span class="sr-only">Diapositiva 1</span></a>
+        <a href="#slide-2" class="size-2.5 rounded-full bg-muted/40 hover:bg-accent"><span class="sr-only">Diapositiva 2</span></a>
+        <a href="#slide-3" class="size-2.5 rounded-full bg-muted/40 hover:bg-accent"><span class="sr-only">Diapositiva 3</span></a>
+        <a href="#slide-4" class="size-2.5 rounded-full bg-muted/40 hover:bg-accent"><span class="sr-only">Diapositiva 4</span></a>
+      </nav>
+    </div>
   </section>
     </main>
 </body>
