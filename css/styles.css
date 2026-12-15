@@ -1,4 +1,9 @@
-:root {
+@import "tailwindcss";
+
+@theme {
+  --font-sans: 'Poppins', sans-serif;
+  --font-logo: 'Bungee', 'Arial', sans-serif;
+
   --color-primary: #E6FF00;
   --color-secondary: #121622;
   --color-tertiary: #2B3550;
@@ -17,18 +22,34 @@
   --color-gray-500: #2B3550;
   --color-gray-600: #121622;
 
-  --background: var(--color-white);
-  --foreground: var(--color-secondary);
+  --radius-pill: 999px;
+  --radius-card: 24px;
+}
 
-  --surface: var(--color-gray-100);
-  --surface-dark: var(--color-tertiary);
+:root {
+  --bg: var(--color-secondary);        
+  --surface: var(--color-tertiary);    
+  --footer: #0E1016;                   
+  --text: var(--color-white);
+  --muted: var(--color-gray-300);
+  --on-accent: var(--color-secondary); 
+  --border: var(--color-gray-400);
+}
 
-  --text-primary: var(--color-secondary);
-  --text-secondary: var(--color-gray-400);
-  --text-inverse: var(--color-white);
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-footer: var(--footer);
+  --color-text: var(--text);
+  --color-muted: var(--muted);
+  --color-on-accent: var(--on-accent);
+  --color-border: var(--border);
+}
 
-  --button-primary: var(--color-primary);
-  --button-primary-text: var(--color-secondary);
-
-  --border-color: var(--color-gray-200);
+@layer base {
+  body {
+    background-color: var(--bg);
+    color: var(--text);
+    font-family: var(--font-sans);
+  }
 }
