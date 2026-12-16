@@ -5,68 +5,89 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Ingresa | Iguana Bank</title>
+
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <script>
+
+        fetch('../../css/styles.css')
+            .then((res) => res.text())
+            .then((css) => {
+                const style = document.createElement('style');
+                style.type = 'text/tailwindcss';
+                style.textContent = css;
+                document.head.appendChild(style);
+            });
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@200..800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Bungee&display=swap" rel="stylesheet">
 </head>
 
-<body>
-    <div>
-        <section id="formulario" aria-labelledby="titulo-login">
-            <header>
-                <img src="../../assets/SVG/logo.svg" height="100" width="100" alt="Logo de Iguana Bank">
-                <h1>Iguana Bank</h1>
+<body class="bg-bg text-text font-sans antialiased">
+    <main class="grid min-h-screen place-items-center px-6 py-10">
+        <section aria-labelledby="titulo-login"
+            class="w-full max-w-md rounded-card border border-white/10 bg-surface p-8 sm:p-10">
+
+            <header class="mb-8 flex flex-col items-center gap-3">
+                <img src="../../assets/SVG/logo.svg" alt="Logo de Iguana Bank" class="size-20">
+                <h1 class="font-logo text-2xl text-accent">Iguana Bank</h1>
             </header>
 
-            <div>
-                <h2 id="titulo-login">Iniciar Sesión</h2>
-                <p>Sigamos gestionando tus finanzas en pocos minutos.</p>
+            <div class="mb-8 text-center">
+                <h2 id="titulo-login" class="text-2xl font-bold">Iniciar sesión</h2>
+                <p class="mt-2 text-sm text-muted">Sigamos gestionando tus finanzas en pocos minutos.</p>
             </div>
 
-            <form id="form-login" action="/login" method="POST">
-                <div>
-                    <label for="metodo-acceso">Ingresar con</label>
-                    <select id="metodo-acceso" name="metodo_acceso">
-                        <option value="correo">Correo electrónico</option>
-                        <option value="celular">Celular</option>
-                    </select>
-                </div>
+            <form action="/login" method="POST" class="flex flex-col gap-5">
 
-                <div id="campo-correo">
-                    <label for="correo">Correo electrónico</label>
+                <div class="flex flex-col gap-2">
+                    <label for="correo" class="text-sm font-semibold">Correo electrónico</label>
                     <input type="email" id="correo" name="correo" placeholder="Ej. ana.perez@correo.com"
-                        autocomplete="email" required>
+                        autocomplete="email" required
+                        class="w-full rounded-xl border border-white/10 bg-bg px-4 py-3 text-sm text-text placeholder:text-muted/60 focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/40">
                 </div>
 
-                <div id="campo-celular" hidden>
-                    <label for="celular">Celular</label>
-                    <div>
-                        <span aria-hidden="true">
-                            <svg width="24" height="16" viewBox="0 0 3 2" role="img" aria-label="Bandera de Colombia">
+                <div class="flex flex-col gap-2">
+                    <label for="celular" class="text-sm font-semibold">Celular</label>
+                    <div
+                        class="flex overflow-hidden rounded-xl border border-white/10 bg-bg focus-within:border-accent focus-within:ring-2 focus-within:ring-accent/40">
+                        <span class="flex items-center gap-2 border-r border-white/10 px-4 text-sm text-muted">
+                            <svg width="24" height="16" viewBox="0 0 3 2" aria-hidden="true"
+                                class="h-4 w-6 rounded-sm">
                                 <rect width="3" height="1" y="0" fill="#FCD116" />
                                 <rect width="3" height="0.5" y="1" fill="#003893" />
                                 <rect width="3" height="0.5" y="1.5" fill="#CE1126" />
                             </svg>
+                            <span>+57</span>
                         </span>
-                        <span>+57</span>
-                        <input type="tel" id="celular" name="celular" inputmode="tel" placeholder="300 123 4567"
-                            autocomplete="tel-national">
+                        <input type="tel" id="celular" name="celular" placeholder="300 123 4567"
+                            autocomplete="tel-national" required
+                            class="w-full bg-transparent px-4 py-3 text-sm text-text placeholder:text-muted/60 focus:outline-none">
                     </div>
                 </div>
 
-                <div>
-                    <label for="password">Contraseña</label>
-                    <input type="password" id="password" name="password" minlength="8" placeholder="Mínimo 8 caracteres"
-                        autocomplete="current-password" required>
+                <div class="flex flex-col gap-2">
+                    <label for="password" class="text-sm font-semibold">Contraseña</label>
+                    <input type="password" id="password" name="password" minlength="8"
+                        placeholder="Mínimo 8 caracteres" autocomplete="current-password" required
+                        class="w-full rounded-xl border border-white/10 bg-bg px-4 py-3 text-sm text-text placeholder:text-muted/60 focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/40">
                 </div>
 
-                <div id="mensaje-estado" role="status" aria-live="polite"></div>
-
-                <button type="submit">Iniciar Sesión →</button>
+                <button type="submit"
+                    class="mt-2 w-full cursor-pointer rounded-pill bg-accent px-6 py-3 text-sm font-bold text-on-accent transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">
+                    Iniciar sesión →
+                </button>
             </form>
 
-            <div>
-                ¿No tienes cuenta? <a href="register.html">Crear cuenta</a>
-            </div>
+            <p class="mt-8 text-center text-sm text-muted">
+                ¿No tienes cuenta?
+                <a href="register.html"
+                    class="font-semibold text-accent underline-offset-4 hover:underline">Crear cuenta</a>
+            </p>
         </section>
-    </div>
+    </main>
 </body>
 
 </html>
