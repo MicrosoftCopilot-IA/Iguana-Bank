@@ -259,6 +259,129 @@
                 </nav>
             </details>
         </section>
+
+        <section id="nueva-tarjeta" aria-labelledby="titulo-nueva-tarjeta" class="group/form mx-auto w-full max-w-5xl scroll-mt-24 px-6 py-10 sm:px-10">
+
+    <header class="mb-8">
+        <p class="mb-2 text-sm font-semibold text-accent">Nueva tarjeta</p>
+        <h2 id="titulo-nueva-tarjeta" class="text-3xl font-bold tracking-tight sm:text-4xl">Solicita tu tarjeta</h2>
+        <p class="mt-2 text-muted">Elige el tipo, el color y define tu PIN. Verás cómo queda al instante.</p>
+    </header>
+
+    <div class="grid gap-8 lg:grid-cols-2">
+
+        <form id="form-tarjeta" action="#" method="POST" class="flex flex-col gap-5 rounded-card border border-white/10 bg-surface p-6 sm:p-8">
+
+            <div class="flex flex-col gap-2">
+                <label for="nombre-titular" class="text-sm font-semibold">Nombre del titular</label>
+                <input type="text" id="nombre-titular" name="nombre" placeholder="Ej. Ana Pérez" autocomplete="cc-name"
+                    required
+                    class="w-full rounded-xl border border-white/10 bg-bg px-4 py-3 text-sm text-text placeholder:text-muted/60 focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/40">
+            </div>
+
+            <div class="flex flex-col gap-2">
+                <label for="apodo-tarjeta" class="text-sm font-semibold">
+                    Apodo de la tarjeta <span class="font-normal text-muted">(opcional)</span>
+                </label>
+                <input type="text" id="apodo-tarjeta" name="apodo" maxlength="20" placeholder="Ej. Mi tarjeta del día a día"
+                    class="w-full rounded-xl border border-white/10 bg-bg px-4 py-3 text-sm text-text placeholder:text-muted/60 focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/40">
+            </div>
+
+            <fieldset class="grid grid-cols-2 gap-3">
+                <legend class="mb-2 text-sm font-semibold">Tipo de tarjeta</legend>
+                <label class="cursor-pointer">
+                    <input type="radio" name="tipo" value="debito" id="tipo-debito" class="peer sr-only" checked>
+                    <span class="flex h-full flex-col gap-1 rounded-xl border border-white/10 bg-bg p-4 transition-colors peer-checked:border-accent peer-checked:bg-accent/10 peer-focus-visible:outline-2 peer-focus-visible:outline-accent">
+                        <span class="font-bold">Débito</span>
+                        <span class="text-xs text-muted">Usa el saldo de tu cuenta.</span>
+                    </span>
+                </label>
+                <label class="cursor-pointer">
+                    <input type="radio" name="tipo" value="credito" id="tipo-credito" class="peer sr-only">
+                    <span class="flex h-full flex-col gap-1 rounded-xl border border-white/10 bg-bg p-4 transition-colors peer-checked:border-accent peer-checked:bg-accent/10 peer-focus-visible:outline-2 peer-focus-visible:outline-accent">
+                        <span class="font-bold">Crédito</span>
+                        <span class="text-xs text-muted">Compra ahora, paga en cuotas.</span>
+                    </span>
+                </label>
+            </fieldset>
+
+            <div class="hidden flex-col gap-2 group-has-[#tipo-credito:checked]/form:flex">
+                <label for="fecha-corte" class="text-sm font-semibold">Fecha de corte</label>
+                <select id="fecha-corte" name="fecha_corte"
+                    class="w-full rounded-xl border border-white/10 bg-bg px-4 py-3 text-sm text-text focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/40">
+                    <option value="5">Día 5 de cada mes</option>
+                    <option value="15" selected>Día 15 de cada mes</option>
+                    <option value="25">Día 25 de cada mes</option>
+                </select>
+            </div>
+
+            <fieldset class="grid grid-cols-3 gap-3">
+                <legend class="mb-2 text-sm font-semibold">Color de la tarjeta</legend>
+                <label class="cursor-pointer">
+                    <input type="radio" name="color" value="amarillo" id="color-amarillo" class="peer sr-only" checked>
+                    <span class="flex flex-col items-center gap-2 rounded-xl border border-white/10 bg-bg p-3 text-sm font-semibold transition-colors peer-checked:border-accent peer-checked:bg-accent/10 peer-focus-visible:outline-2 peer-focus-visible:outline-accent">
+                        <span aria-hidden="true" class="size-8 rounded-full border border-white/30 bg-accent"></span>
+                        Amarillo
+                    </span>
+                </label>
+                <label class="cursor-pointer">
+                    <input type="radio" name="color" value="blanco" id="color-blanco" class="peer sr-only">
+                    <span class="flex flex-col items-center gap-2 rounded-xl border border-white/10 bg-bg p-3 text-sm font-semibold transition-colors peer-checked:border-accent peer-checked:bg-accent/10 peer-focus-visible:outline-2 peer-focus-visible:outline-accent">
+                        <span aria-hidden="true" class="size-8 rounded-full border border-white/30 bg-white"></span>
+                        Blanco
+                    </span>
+                </label>
+                <label class="cursor-pointer">
+                    <input type="radio" name="color" value="negro" id="color-negro" class="peer sr-only">
+                    <span class="flex flex-col items-center gap-2 rounded-xl border border-white/10 bg-bg p-3 text-sm font-semibold transition-colors peer-checked:border-accent peer-checked:bg-accent/10 peer-focus-visible:outline-2 peer-focus-visible:outline-accent">
+                        <span aria-hidden="true" class="size-8 rounded-full border border-white/30 bg-black"></span>
+                        Negro
+                    </span>
+                </label>
+            </fieldset>
+
+            <div class="grid gap-5 sm:grid-cols-2">
+                <div class="flex flex-col gap-2">
+                    <label for="pin" class="text-sm font-semibold">PIN de 4 dígitos</label>
+                    <input type="password" id="pin" name="pin" inputmode="numeric" pattern="[0-9]{4}" maxlength="4"
+                        placeholder="••••" autocomplete="off" required
+                        class="w-full rounded-xl border border-white/10 bg-bg px-4 py-3 text-sm tracking-[0.4em] text-text placeholder:tracking-[0.4em] placeholder:text-muted/60 focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/40">
+                </div>
+                <div class="flex flex-col gap-2">
+                    <label for="confirmar-pin" class="text-sm font-semibold">Confirmar PIN</label>
+                    <input type="password" id="confirmar-pin" name="confirmar_pin" inputmode="numeric" pattern="[0-9]{4}"
+                        maxlength="4" placeholder="••••" autocomplete="off" required
+                        class="w-full rounded-xl border border-white/10 bg-bg px-4 py-3 text-sm tracking-[0.4em] text-text placeholder:tracking-[0.4em] placeholder:text-muted/60 focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/40">
+                </div>
+            </div>
+            <p class="-mt-2 text-xs text-muted">No uses fechas de cumpleaños ni números repetidos como 1234 o 0000.</p>
+
+            <p id="form-tarjeta-error" role="alert"
+                class="hidden rounded-xl border border-error/50 bg-error/10 px-4 py-3 text-sm"></p>
+
+            <button type="submit"
+                class="w-full cursor-pointer rounded-pill bg-accent px-6 py-3 text-sm font-bold text-on-accent transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white disabled:cursor-not-allowed disabled:opacity-60">
+                Solicitar tarjeta →
+            </button>
+        </form>
+
+        <div class="flex flex-col items-center gap-4 lg:sticky lg:top-28 lg:self-start">
+            <div aria-hidden="true"
+                class="flex aspect-[1.586/1] w-full max-w-sm flex-col justify-between rounded-card border border-white/10 bg-accent p-6 text-on-accent shadow-2xl shadow-black/40 transition-colors duration-300 group-has-[#color-blanco:checked]/form:bg-white group-has-[#color-negro:checked]/form:bg-black group-has-[#color-negro:checked]/form:text-white">
+                <div class="flex items-start justify-between gap-4">
+                    <span class="text-lg font-bold tracking-wide">Iguana Bank</span>
+                    <span class="text-xs font-semibold uppercase tracking-[0.18em] group-has-[#tipo-credito:checked]/form:hidden">Débito</span>
+                    <span class="hidden text-xs font-semibold uppercase tracking-[0.18em] group-has-[#tipo-credito:checked]/form:inline">Crédito</span>
+                </div>
+                <div>
+                    <div class="mb-4 h-8 w-11 rounded-md border border-current/40"></div>
+                    <p class="font-mono text-base tracking-widest whitespace-nowrap sm:text-xl">•••• •••• •••• 0000</p>
+                </div>
+            </div>
+            <p class="text-sm text-muted">Vista previa de tu tarjeta</p>
+        </div>
+    </div>
+</section>
     </main>
 
     <footer class="bg-footer px-6 py-12 sm:px-10 lg:px-20">
