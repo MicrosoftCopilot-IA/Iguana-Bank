@@ -237,3 +237,107 @@
     padding: 2rem;
   }
 }
+
+/* Navegador lateral */
+.navegador {
+  position: fixed;
+  z-index: 60;
+  top: 50%;
+  left: max(1rem, env(safe-area-inset-left));
+  transform: translateY(-50%);
+}
+
+.navegador__disclosure {
+  position: relative;
+}
+
+.navegador__trigger {
+  display: grid;
+  width: 3.25rem;
+  height: 3.25rem;
+  place-items: center;
+  border: 1px solid rgb(255 255 255 / 15%);
+  border-radius: 9999px;
+  background-color: var(--surface);
+  color: var(--text);
+  cursor: pointer;
+  list-style: none;
+  box-shadow: 0 10px 24px rgb(0 0 0 / 30%);
+  transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease;
+}
+
+.navegador__trigger::-webkit-details-marker {
+  display: none;
+}
+
+.navegador__trigger::marker {
+  content: "";
+}
+
+.navegador__trigger svg {
+  width: 1.5rem;
+  height: 1.5rem;
+}
+
+.navegador__trigger:hover,
+.navegador__trigger:focus-visible,
+.navegador__disclosure[open] .navegador__trigger {
+  border-color: var(--color-accent);
+  background-color: var(--color-accent);
+  color: var(--color-secondary);
+}
+
+.navegador__trigger:focus-visible,
+.navegador__link:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+}
+
+.navegador__panel {
+  position: absolute;
+  top: 50%;
+  left: calc(100% + 0.75rem);
+  display: flex;
+  width: 16rem;
+  max-width: calc(100vw - 5.5rem);
+  flex-direction: column;
+  gap: 0.25rem;
+  padding: 0.5rem;
+  transform: translateY(-50%);
+  border: 1px solid rgb(255 255 255 / 10%);
+  border-radius: 1rem;
+  background-color: var(--bg);
+  box-shadow: 0 16px 40px rgb(0 0 0 / 40%);
+}
+
+.navegador__link {
+  display: flex;
+  min-height: 3rem;
+  align-items: center;
+  gap: 0.75rem;
+  border-radius: 0.75rem;
+  padding: 0.625rem 0.75rem;
+  color: var(--muted);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 150ms ease, color 150ms ease;
+}
+
+.navegador__link img {
+  width: 1.5rem;
+  height: 1.5rem;
+  object-fit: contain;
+  filter: brightness(0) invert(1);
+}
+
+.navegador__link:hover,
+.navegador__link:focus-visible {
+  background-color: var(--surface);
+  color: var(--color-accent);
+}
+
+.navegador__link:hover img,
+.navegador__link:focus-visible img {
+  filter: brightness(0) saturate(100%) invert(91%) sepia(92%) saturate(1157%) hue-rotate(2deg) brightness(105%) contrast(106%);
+}
