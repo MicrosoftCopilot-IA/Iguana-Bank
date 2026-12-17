@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crear cuenta | Iguana Bank</title>
+
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <script>
+        fetch('../../css/styles.css')
+            .then((res) => res.text())
+            .then((css) => {
+                const style = document.createElement('style');
+                style.type = 'text/tailwindcss';
+                style.textContent = css;
+                document.head.appendChild(style);
+            });
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@200..800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Bungee&display=swap" rel="stylesheet">
+</head>
+
+<body class="bg-bg text-text font-sans antialiased">
+    <main class="grid min-h-screen place-items-center px-6 py-10">
+        <section id="formulario" aria-labelledby="titulo-registro"
+            class="w-full max-w-2xl rounded-card border border-white/10 bg-surface p-8 sm:p-10">
+
+            <header class="mb-8 flex flex-col items-center gap-3">
+                <img src="../../assets/SVG/logo.svg" alt="Logo de Iguana Bank" class="size-20 brightness-0 invert">
+                <h1 class="font-logo text-2xl text-accent">Iguana Bank</h1>
+            </header>
+
+            <div class="mb-8 text-center">
+                <h2 id="titulo-registro" class="text-2xl font-bold">Crear una cuenta</h2>
+                <p class="mt-2 text-sm text-muted">Comienza a gestionar tus finanzas en pocos minutos.</p>
+            </div>
+
+            <form id="form-registro" action="/registro" method="POST" class="grid gap-5 sm:grid-cols-2">
+
+                <div class="flex flex-col gap-2 sm:col-span-2">
+                    <label for="nombre" class="text-sm font-semibold">Nombre completo</label>
+                    <input type="text" id="nombre" name="nombre" placeholder="Ej. Ana Pérez" autocomplete="name"
+                        required
+                        class="w-full rounded-xl border border-white/10 bg-bg px-4 py-3 text-sm text-text placeholder:text-muted/60 focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/40">
+                </div>
+
+                <div class="flex flex-col gap-2">
+                    <label for="cedula" class="text-sm font-semibold">Cédula</label>
+                    <input type="text" id="cedula" name="cedula" inputmode="numeric" pattern="[0-9]{5,15}"
+                        placeholder="Ej. 10203040" required
+                        class="w-full rounded-xl border border-white/10 bg-bg px-4 py-3 text-sm text-text placeholder:text-muted/60 focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/40">
+                </div>
+
+                <div class="flex flex-col gap-2">
+                    <label for="fecha-nacimiento" class="text-sm font-semibold">Fecha de nacimiento</label>
+                    <input type="date" id="fecha-nacimiento" name="fecha_nacimiento" autocomplete="bday" required
+                        class="scheme-dark w-full rounded-xl border border-white/10 bg-bg px-4 py-3 text-sm text-text focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/40">
+                </div>
+
+                <div class="flex flex-col gap-2">
+                    <label for="celular" class="text-sm font-semibold">Celular</label>
+                    <div
+                        class="flex overflow-hidden rounded-xl border border-white/10 bg-bg focus-within:border-accent focus-within:ring-2 focus-within:ring-accent/40">
+                        <span class="flex items-center gap-2 border-r border-white/10 px-4 text-sm text-muted">
+                            <svg width="24" height="16" viewBox="0 0 3 2" aria-hidden="true"
+                                class="h-4 w-6 rounded-sm">
+                                <rect width="3" height="1" y="0" fill="#FCD116" />
+                                <rect width="3" height="0.5" y="1" fill="#003893" />
+                                <rect width="3" height="0.5" y="1.5" fill="#CE1126" />
+                            </svg>
+                            <span>+57</span>
+                        </span>
+                        <input type="tel" id="celular" name="celular" placeholder="300 123 4567"
+                            autocomplete="tel-national" required
+                            class="w-full min-w-0 bg-transparent px-4 py-3 text-sm text-text placeholder:text-muted/60 focus:outline-none">
+                    </div>
+                </div>
+
+                <div class="flex flex-col gap-2">
+                    <label for="correo" class="text-sm font-semibold">Correo electrónico</label>
+                    <input type="email" id="correo" name="correo" placeholder="correo@ejemplo.com"
+                        autocomplete="email" required
+                        class="w-full rounded-xl border border-white/10 bg-bg px-4 py-3 text-sm text-text placeholder:text-muted/60 focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/40">
+                </div>
+
+                <div class="flex flex-col gap-2">
+                    <label for="password" class="text-sm font-semibold">Contraseña</label>
+                    <input type="password" id="password" name="password" minlength="8"
+                        placeholder="Mínimo 8 caracteres" autocomplete="new-password" required
+                        class="w-full rounded-xl border border-white/10 bg-bg px-4 py-3 text-sm text-text placeholder:text-muted/60 focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/40">
+                </div>
+
+                <div class="flex flex-col gap-2">
+                    <label for="confirmar-password" class="text-sm font-semibold">Confirmar contraseña</label>
+                    <input type="password" id="confirmar-password" name="confirmar_password" minlength="8"
+                        placeholder="Repite tu contraseña" autocomplete="new-password" required
+                        class="w-full rounded-xl border border-white/10 bg-bg px-4 py-3 text-sm text-text placeholder:text-muted/60 focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/40">
+                </div>
+
+                <div class="flex items-start gap-3 sm:col-span-2">
+                    <input type="checkbox" id="terminos" name="terminos" required
+                        class="mt-0.5 size-4 shrink-0 cursor-pointer accent-accent">
+                    <label for="terminos" class="text-sm text-muted">
+                        Acepto los
+                        <a href="/terminos" class="font-semibold text-accent underline-offset-4 hover:underline">Términos y condiciones</a>
+                        y la
+                        <a href="/privacidad" class="font-semibold text-accent underline-offset-4 hover:underline">Política de privacidad</a>
+                    </label>
+                </div>
+
+                <div class="sm:col-span-2">
+                    <button type="submit"
+                        class="w-full cursor-pointer rounded-pill bg-accent px-6 py-3 text-sm font-bold text-on-accent transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">
+                        Crear cuenta →
+                    </button>
+                </div>
+            </form>
+
+            <p class="mt-8 text-center text-sm text-muted">
+                ¿Ya tienes cuenta?
+                <a href="login.html" class="font-semibold text-accent underline-offset-4 hover:underline">Inicia sesión</a>
+            </p>
+        </section>
+    </main>
+</body>
+
+</html>

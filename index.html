@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Iguana Bank</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&display=swap" rel="stylesheet">
+    <!--Titulo-->
+    <link href="https://fonts.googleapis.com/css2?family=Bungee&display=swap" rel="stylesheet">
+
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <script>
+    fetch('css/styles.css')
+        .then((res) => res.text())
+        .then((css) => {
+        const style = document.createElement('style');
+        style.type = 'text/tailwindcss';
+        style.textContent = css;
+        document.head.appendChild(style);
+        });
+    </script>
+    
+    
+</head>
+<body class="bg-bg text-text font-sans antialiased">
+  <header class="group sticky top-0 z-50 border border-white/10 bg-bg/80 backdrop-blur md:rounded-b-2xl">
+
+  <input type="checkbox" id="menu-toggle" class="sr-only" aria-label="Abrir o cerrar menú" />
+
+  <div class="flex h-20 items-center justify-between">
+
+    <div class="flex items-center gap-3 px-6 sm:px-10 lg:px-20">
+      <img src="assets/SVG/logo.svg" alt="" class="h-10 w-10 brightness-0 invert sm:h-12 sm:w-12" />
+      <a href="#home" class="text-2xl font-black text-accent transition-colors duration-300 hover:text-white">
+        Iguana <span class="text-sm font-bold text-text">Bank</span>
+      </a>
+    </div>
+
+    <nav aria-label="Principal" class="hidden flex-1 items-center justify-end gap-7 text-sm font-medium lg:flex">
+      <a href="#about" class="border-b-2 border-transparent pb-1.5 font-semibold text-muted transition-colors hover:border-accent hover:text-accent">Nosotros</a>
+      <a href="#products" class="border-b-2 border-transparent pb-1.5 font-semibold text-muted transition-colors hover:border-accent hover:text-accent">Productos</a>
+      <a href="#benefits" class="border-b-2 border-transparent pb-1.5 font-semibold text-muted transition-colors hover:border-accent hover:text-accent">Beneficios</a>
+
+      <div class="flex h-20">
+        <a href="pages/login/register.html" class="flex items-center bg-accent px-6 font-semibold text-on-accent transition-opacity hover:opacity-90">Registrarse</a>
+        <a href="pages/login/login.html" class="flex items-center bg-surface px-6 font-semibold text-text transition-colors hover:bg-surface/70">Iniciar Sesión</a>
+      </div>
+    </nav>
+
+    <label
+      for="menu-toggle"
+      class="mr-6 grid size-11 cursor-pointer place-items-center rounded-full text-text transition-colors hover:bg-surface group-has-focus-visible:outline-2 group-has-focus-visible:outline-accent sm:mr-10 lg:hidden"
+    >
+      <span class="sr-only">Menú</span>
+      <svg class="size-6 group-has-checked:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+        <path d="M4 7h16M4 12h16M4 17h16" />
+      </svg>
+      <svg class="hidden size-6 group-has-checked:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+        <path d="M6 6l12 12M18 6L6 18" />
+      </svg>
+    </label>
+  </div>
+
+  <nav
+    aria-label="Menú móvil"
+    class="absolute inset-x-0 top-full hidden border-t border-white/10 bg-bg px-6 py-6 group-has-checked:block sm:px-10 md:rounded-b-2xl lg:group-has-checked:hidden"
+  >
+    <ul class="flex flex-col gap-1 text-base font-semibold">
+      <li><a href="#about" class="block rounded-xl px-4 py-3 text-muted transition-colors hover:bg-surface hover:text-accent">Nosotros</a></li>
+      <li><a href="#products" class="block rounded-xl px-4 py-3 text-muted transition-colors hover:bg-surface hover:text-accent">Productos</a></li>
+      <li><a href="#benefits" class="block rounded-xl px-4 py-3 text-muted transition-colors hover:bg-surface hover:text-accent">Beneficios</a></li>
+    </ul>
+
+    <div class="mt-4 flex flex-col gap-3 border-t border-white/10 pt-6 sm:flex-row">
+      <a href="pages/login/" class="rounded-pill bg-accent px-6 py-3 text-center font-semibold text-on-accent transition-opacity hover:opacity-90 sm:flex-1">Registrarse</a>
+      <a href="pages/login/login.html" class="rounded-pill bg-surface px-6 py-3 text-center font-semibold text-text transition-colors hover:bg-surface/70 sm:flex-1">Iniciar Sesión</a>
+    </div>
+  </nav>
+</header>
+</body>
+    <main>
+        <section id="home" class="bg-linear-to-br from-surface via-bg to-bg px-6 py-24 text-center sm:px-10 md:py-40 lg:px-20">
+            <h1 class="mb-6 text-4xl leading-tight font-bold md:text-6xl">
+                <span class="block">Pon tu dinero a crecer al</span>
+                <span class="text-accent">sol.</span>
+            </h1>
+            <p class="mx-auto mb-10 max-w-xl text-base text-muted md:text-lg">
+            Tener tu plata quieta es perder valor. Aquí tus ahorros generan rendimientos diarios con disponibilidad inmediata, cero papeleo y el control total en tu celular.
+            </p>
+            <a href="#products" class="inline-block rounded-pill bg-accent px-8 py-3 text-sm font-bold text-on-accent transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">
+            Conoce más
+            </a>
+        </section>
+
+
+         <section id="about" class="scroll-mt-24 px-6 py-20 sm:px-10 lg:px-20">
+    <header class="mx-auto max-w-3xl text-center">
+      <p class="mb-3 text-sm font-semibold text-accent">Nosotros</p>
+      <h2 class="mb-4 text-3xl font-bold md:text-4xl">La calma absoluta en el mundo financiero.</h2>
+      <p class="text-muted">Durante décadas, los bancos tradicionales hicieron que manejar tu propio dinero fuera lento, costoso y estresante. Nacimos para demostrar que tu plata puede crecer con total agilidad mientras tú mantienes la tranquilidad absoluta.</p>
+    </header>
+
+    <div class="mx-auto mt-12 max-w-3xl">
+      <div class="flex snap-x snap-mandatory overflow-x-auto scroll-smooth rounded-card border border-white/10 bg-surface">
+
+        <article id="slide-1" class="relative flex min-w-full snap-center items-center px-14 py-10">
+          <a href="#slide-4" aria-label="Anterior" class="absolute top-1/2 left-3 grid size-8 -translate-y-1/2 place-items-center rounded-full bg-bg text-white transition-colors hover:text-accent">❮</a>
+          <div>
+            <h3 class="text-lg font-bold text-accent">01. Adaptabilidad sin fricciones</h3>
+            <p class="mt-2 text-sm text-muted">No te pedimos que te ajustes a horarios de oficina ni a trámites de papel. Somos un banco 100% digital que evoluciona contigo y vive en tu celular, disponible 24/7 donde estés.</p>
+          </div>
+          <a href="#slide-2" aria-label="Siguiente" class="absolute top-1/2 right-3 grid size-8 -translate-y-1/2 place-items-center rounded-full bg-bg text-white transition-colors hover:text-accent">❯</a>
+        </article>
+
+        <article id="slide-2" class="relative flex min-w-full snap-center items-center px-14 py-10">
+          <a href="#slide-1" aria-label="Anterior" class="absolute top-1/2 left-3 grid size-8 -translate-y-1/2 place-items-center rounded-full bg-bg text-white transition-colors hover:text-accent">❮</a>
+          <div>
+            <h3 class="text-lg font-bold text-accent">02. Agilidad con serenidad</h3>
+            <p class="mt-2 text-sm text-muted">Inspirados en la naturaleza de la iguana: reflejos rápidos para mover tu dinero al instante, pero con la calma de saber que tus ahorros trabajan solos y están protegidos.</p>
+          </div>
+          <a href="#slide-3" aria-label="Siguiente" class="absolute top-1/2 right-3 grid size-8 -translate-y-1/2 place-items-center rounded-full bg-bg text-white transition-colors hover:text-accent">❯</a>
+        </article>
+
+        <article id="slide-3" class="relative flex min-w-full snap-center items-center px-14 py-10">
+          <a href="#slide-2" aria-label="Anterior" class="absolute top-1/2 left-3 grid size-8 -translate-y-1/2 place-items-center rounded-full bg-bg text-white transition-colors hover:text-accent">❮</a>
+          <div>
+            <h3 class="text-lg font-bold text-accent">03. Transparencia radical</h3>
+            <p class="mt-2 text-sm text-muted">Eliminamos las sucursales costosas para devolverle ese valor a tu cuenta. Sin cuotas de manejo, sin cobros sorpresa y sin contratos interminables con letras pequeñas.</p>
+          </div>
+          <a href="#slide-4" aria-label="Siguiente" class="absolute top-1/2 right-3 grid size-8 -translate-y-1/2 place-items-center rounded-full bg-bg text-white transition-colors hover:text-accent">❯</a>
+        </article>
+
+        <article id="slide-4" class="relative flex min-w-full snap-center items-center px-14 py-10">
+          <a href="#slide-3" aria-label="Anterior" class="absolute top-1/2 left-3 grid size-8 -translate-y-1/2 place-items-center rounded-full bg-bg text-white transition-colors hover:text-accent">❮</a>
+          <div>
+            <h3 class="text-lg font-bold text-accent">04. Fresco por fuera, sólido por dentro</h3>
+            <p class="mt-2 text-sm text-muted">Ser un banco relajado con los trámites no significa tomarse tu seguridad a la ligera. Operamos bajo estricta regulación financiera, con protección de depósitos y cifrado de nivel bancario para que tu única preocupación sea decidir en qué invertir tu tiempo.</p>
+          </div>
+          <a href="#slide-1" aria-label="Siguiente" class="absolute top-1/2 right-3 grid size-8 -translate-y-1/2 place-items-center rounded-full bg-bg text-white transition-colors hover:text-accent">❯</a>
+        </article>
+      </div>
+
+      <nav class="mt-4 flex justify-center gap-2" aria-label="Diapositivas">
+        <a href="#slide-1" class="size-2.5 rounded-full bg-accent hover:bg-white"><span class="sr-only">Diapositiva 1</span></a>
+        <a href="#slide-2" class="size-2.5 rounded-full bg-muted/40 hover:bg-accent"><span class="sr-only">Diapositiva 2</span></a>
+        <a href="#slide-3" class="size-2.5 rounded-full bg-muted/40 hover:bg-accent"><span class="sr-only">Diapositiva 3</span></a>
+        <a href="#slide-4" class="size-2.5 rounded-full bg-muted/40 hover:bg-accent"><span class="sr-only">Diapositiva 4</span></a>
+      </nav>
+    </div>
+  </section>
+  <section id="products" class="scroll-mt-24 px-6 py-20 sm:px-10 lg:px-20">
+    <header class="mx-auto max-w-3xl text-center">
+      <p class="mb-3 text-sm font-semibold text-accent">Nuestros productos</p>
+      <h2 class="mb-4 text-3xl font-bold md:text-4xl">Herramientas ágiles para que tu plata se mueva a tu ritmo.</h2>
+      <p class="text-muted">Sin filas, sin costos ocultos y con control total desde tu celular. Elige cómo quieres gastar, ahorrar y multiplicar tu dinero.</p>
+    </header>
+
+    <ul class="mx-auto mt-12 grid max-w-6xl gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      <li>
+        <article class="h-full rounded-card border border-white/10 bg-surface p-6 transition-colors hover:border-accent/50">
+          <h3 class="font-bold">Cuenta y billetera inteligente</h3>
+          <p class="mt-2 text-sm text-muted">Tu centro de mando financiero. Recibe, envía y organiza tu plata en bolsillos separados mientras genera rendimientos diarios de forma automática.</p>
+        </article>
+      </li>
+      <li>
+        <article class="h-full rounded-card border border-white/10 bg-surface p-6 transition-colors hover:border-accent/50">
+          <h3 class="font-bold">Tarjeta débito sin ataduras</h3>
+          <p class="mt-2 text-sm text-muted">Paga en comercios y retira en cajeros sin cuota de manejo. Congélala, ajusta topes y activa o desactiva compras desde la app.</p>
+        </article>
+      </li>
+      <li class="sm:col-span-2 lg:col-span-1">
+        <article class="h-full rounded-card border border-white/10 bg-surface p-6 transition-colors hover:border-accent/50">
+          <h3 class="font-bold">Tarjeta de crédito transparente</h3>
+          <p class="mt-2 text-sm text-muted">Cupo flexible que se adapta a tu comportamiento financiero, no a papeles interminables. Tú eliges la fecha de corte y el número de cuotas desde la app.</p>
+        </article>
+      </li>
+    </ul>
+  </section>
+  <section id="benefits" class="scroll-mt-24 px-6 py-20 sm:px-10 lg:px-20">
+    <header class="mx-auto max-w-3xl text-center">
+      <p class="mb-3 text-sm font-semibold text-accent">¿Por qué elegirnos?</p>
+      <h2 class="mb-4 text-3xl font-bold md:text-4xl">Beneficios reales, sin tener que leer la letra pequeña.</h2>
+      <p class="text-muted">Diseñamos un banco donde ganas por usar tu plata y ahorras por no pagar lo que otros te cobran de más.</p>
+    </header>
+
+    <div class="mx-auto mt-12 grid max-w-6xl grid-cols-1 gap-5 md:grid-cols-6">
+
+      <article class="flex flex-col justify-between rounded-card bg-accent p-8 text-on-accent sm:p-10 md:col-span-4">
+        <div>
+          <p class="mb-4 inline-block rounded-pill bg-on-accent/10 px-3 py-1 text-xs font-bold">Tu plata crece sola</p>
+          <h3 class="mb-3 max-w-lg text-2xl font-extrabold tracking-tight sm:text-4xl">Hasta 13% E.A. en tus bolsillos desde el primer peso.</h3>
+          <p class="max-w-md text-base leading-relaxed font-medium text-on-accent/80 sm:text-lg">No necesitas montos mínimos ni amarrar tu dinero en un CDT. Tus ahorros generan ganancias todos los días y puedes retirarlos cuando quieras sin penalidades.</p>
+        </div>
+        <div class="mt-8 flex max-w-sm items-center justify-between gap-4 rounded-2xl bg-bg p-4 text-white shadow-xl">
+          <div class="flex items-center gap-3">
+            <span aria-hidden="true" class="grid size-10 place-items-center rounded-full bg-accent/20 text-lg font-bold text-accent">↗</span>
+            <div>
+              <p class="text-xs text-muted">Rendimiento diario abonado</p>
+              <p class="text-sm font-bold text-accent">+$12.450 COP esta semana</p>
+            </div>
+          </div>
+          <span class="rounded-md bg-surface px-2.5 py-1 text-xs text-muted">Hoy</span>
+        </div>
+      </article>
+
+      <article class="flex flex-col justify-between rounded-card border border-white/10 bg-surface p-8 transition-colors hover:border-accent/50 md:col-span-2">
+        <div>
+          <p class="mb-3 text-sm font-semibold text-accent">Dinero de vuelta</p>
+          <h3 class="mb-3 text-2xl font-bold">Cashback real en tus compras diarias.</h3>
+          <p class="text-sm leading-relaxed text-muted">Recibe un porcentaje de vuelta directo en tu cuenta cada vez que pagas con tus tarjetas. Sin puntos que vencen ni catálogos imposibles de canjear.</p>
+        </div>
+        <div class="mt-8 flex items-center justify-between border-t border-white/10 pt-6">
+          <span class="text-xs text-muted">Abono directo</span>
+          <span class="text-xl font-extrabold text-accent">1% - 3%</span>
+        </div>
+      </article>
+
+      <article class="flex flex-col justify-between rounded-card border border-white/10 bg-surface p-8 transition-colors hover:border-accent/50 md:col-span-2">
+        <div>
+          <p class="mb-3 text-sm font-semibold text-accent">Transparencia total</p>
+          <h3 class="mb-3 text-2xl font-bold">$0 en lo que debería ser gratis.</h3>
+          <p class="text-sm leading-relaxed text-muted">Olvídate de la cuota de manejo, cobros por transferencias a otros bancos o costos por consultar tu saldo. Tu dinero es tuyo, completo.</p>
+        </div>
+        <p class="mt-8 border-t border-white/10 pt-6 text-3xl font-extrabold">$0 <span class="text-sm font-normal text-muted">/ mes</span></p>
+      </article>
+
+      <article class="flex flex-col justify-between rounded-card border border-white/10 bg-surface p-8 transition-colors hover:border-accent/50 md:col-span-2">
+        <div>
+          <p class="mb-3 text-sm font-semibold text-accent">Reflejos rápidos</p>
+          <h3 class="mb-3 text-2xl font-bold">Transferencias inmediatas 24/7.</h3>
+          <p class="text-sm leading-relaxed text-muted">Envía y recibe plata en segundos a cualquier hora, incluso fines de semana y festivos. Congela tarjetas, crea llaves y ajusta topes con un toque.</p>
+        </div>
+        <p class="mt-8 flex items-center gap-2 border-t border-white/10 pt-6 text-xs text-muted">
+          <span aria-hidden="true" class="size-2 rounded-full bg-accent motion-safe:animate-pulse"></span>
+          Disponibilidad en tiempo real
+        </p>
+      </article>
+
+      <article class="flex flex-col justify-between rounded-card border border-white/10 bg-surface p-8 transition-colors hover:border-accent/50 md:col-span-2">
+        <div>
+          <p class="mb-3 text-sm font-semibold text-accent">Tranquilidad absoluta</p>
+          <h3 class="mb-3 text-2xl font-bold">Protección de grado bancario.</h3>
+          <p class="text-sm leading-relaxed text-muted">Biometría facial, tarjetas sin números impresos, CVV dinámico que cambia cada pocos minutos y respaldo total de tus depósitos.</p>
+        </div>
+        <ul class="mt-8 flex flex-wrap gap-2 border-t border-white/10 pt-6">
+          <li class="rounded-md border border-white/10 bg-bg px-2.5 py-1 text-xs text-muted">CVV dinámico</li>
+          <li class="rounded-md border border-white/10 bg-bg px-2.5 py-1 text-xs text-muted">Biometría</li>
+        </ul>
+      </article>
+    </div>
+
+    <div class="mx-auto mt-5 max-w-6xl rounded-card border border-white/10 bg-surface p-6 sm:p-10">
+      <h3 class="text-2xl font-bold">La diferencia se nota en tu bolsillo</h3>
+      <p class="mt-1 mb-8 text-sm text-muted">Compara cómo tratamos tu plata frente a la banca de siempre.</p>
+
+      <div class="overflow-x-auto">
+        <table class="w-full min-w-xl border-collapse text-left">
+          <caption class="sr-only">Comparación entre Iguana Bank y los bancos tradicionales</caption>
+          <thead>
+            <tr class="border-b border-white/10 text-sm text-muted">
+              <th scope="col" class="py-4 pr-4 font-semibold">Lo que importa</th>
+              <th scope="col" class="rounded-t-xl bg-accent/10 px-4 py-4 font-extrabold text-accent">Iguana Bank</th>
+              <th scope="col" class="py-4 pl-4 font-semibold">Bancos tradicionales</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-white/10 text-sm">
+            <tr>
+              <th scope="row" class="py-4 pr-4 font-medium">Cuota de manejo</th>
+              <td class="bg-accent/10 px-4 py-4 font-bold">$0 siempre</td>
+              <td class="py-4 pl-4 text-muted">Entre $12.000 y $30.000 / mes</td>
+            </tr>
+            <tr>
+              <th scope="row" class="py-4 pr-4 font-medium">Rendimientos en cuenta</th>
+              <td class="bg-accent/10 px-4 py-4 font-bold">Diarios y disponibles 24/7</td>
+              <td class="py-4 pl-4 text-muted">0,1% anual o dinero bloqueado</td>
+            </tr>
+            <tr>
+              <th scope="row" class="py-4 pr-4 font-medium">Recompensas</th>
+              <td class="bg-accent/10 px-4 py-4 font-bold">Cashback en efectivo directo</td>
+              <td class="py-4 pl-4 text-muted">Puntos que expiran</td>
+            </tr>
+            <tr>
+              <th scope="row" class="py-4 pr-4 font-medium">Atención y trámites</th>
+              <td class="rounded-b-xl bg-accent/10 px-4 py-4 font-bold">100% en la app en minutos</td>
+              <td class="py-4 pl-4 text-muted">Filas y llamadas interminables</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+    </main>
+</body>
+<footer class="bg-footer px-6 py-12 sm:px-10 lg:px-20">
+  <div class="mx-auto flex max-w-6xl flex-col items-center gap-8 md:flex-row md:justify-between">
+    <a href="#home" class="flex items-center gap-3">
+      <img src="assets/SVG/logo.svg" alt="" class="size-6 brightness-0 invert">
+      <span class="text-xl font-black text-accent">Iguana <span class="text-sm font-bold text-white">Bank</span></span>
+    </a>
+
+    <nav aria-label="Pie de página" class="flex gap-6 text-sm font-medium text-muted">
+      <a href="#about" class="transition-colors hover:text-accent">Nosotros</a>
+      <a href="#products" class="transition-colors hover:text-accent">Productos</a>
+      <a href="#benefits" class="transition-colors hover:text-accent">Beneficios</a>
+    </nav>
+
+    <ul class="flex gap-3">
+      <li>
+        <a href="https://www.instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="grid size-10 place-items-center rounded-full bg-surface transition-colors hover:bg-accent">
+          <img src="assets/SVG/redes sociales/instagram.svg" alt="" class="size-5 brightness-0 invert">
+        </a>
+      </li>
+      <li>
+        <a href="https://whatsapp.com" target="_blank" rel="noopener noreferrer" aria-label="X" class="grid size-10 place-items-center rounded-full bg-surface transition-colors hover:bg-accent">
+          <img src="assets/SVG/redes sociales/whatsapp.svg" alt="" class="size-5 brightness-0 invert">
+        </a>
+      </li>
+      <li>
+        <a href="https://www.facebook.com" target="_blank" rel="noopener noreferrer" aria-label="Facebook" class="grid size-10 place-items-center rounded-full bg-surface transition-colors hover:bg-accent">
+          <img src="assets/SVG/redes sociales/facebook.svg" alt="" class="size-5 brightness-0 invert">
+        </a>
+      </li>
+      <li>
+        <a href="https://co.linkedin.com" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" class="grid size-10 place-items-center rounded-full bg-surface transition-colors hover:bg-accent">
+          <img src="assets/SVG/redes sociales/linkedin.svg" alt="" class="size-5 brightness-0 invert">
+        </a>
+      </li>
+    </ul>
+  </div>
+
+  <p class="mt-10 text-center text-xs text-muted">© 2026 Iguana Bank. Todos los derechos reservados.</p>
+
+
+</footer>
+</html>

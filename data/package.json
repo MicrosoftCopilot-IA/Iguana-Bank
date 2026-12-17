@@ -1,0 +1,26 @@
+{
+  "name": "iguana-bank",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+  "api": "json-server --watch db.json --port 3000"
+}
+  ,
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/MicrosoftCopilot-IA/Iguana-Bank.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/MicrosoftCopilot-IA/Iguana-Bank/issues"
+  },
+  "homepage": "https://github.com/MicrosoftCopilot-IA/Iguana-Bank#readme",
+  "devDependencies": {
+    "json-server": "0.17.4"
+  }
+}
+
