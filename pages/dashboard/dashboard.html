@@ -115,7 +115,7 @@
             </div>
 
             <article aria-label="Tarjeta débito Iguana Bank"
-                class="relative isolate mx-auto flex w-full max-w-md flex-col justify-between gap-8 overflow-hidden rounded-card border border-white/10 bg-linear-to-br from-surface to-footer p-6 text-white shadow-2xl shadow-black/40 sm:aspect-[1.586/1] sm:p-8">
+                class="debito-clasica">
 
                 <div id="circulos" aria-hidden="true" class="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
                     <div id="circulo1" class="absolute -right-20 -top-32 size-80 rounded-full border border-accent/15 bg-accent/10"></div>
@@ -138,8 +138,48 @@
 
                 <div class="flex flex-wrap items-end justify-between gap-x-8 gap-y-4">
                     <div id="apodo-espacio">
-                        <p class="mb-1 text-xs font-medium uppercase tracking-[0.18em] text-white/60">Titular</p>
-                        <span id="apodo" class="text-sm font-semibold uppercase tracking-[0.12em]">Mi tarjeta</span>
+                        <span id="apodo" class="text-sm font-semibold uppercase tracking-[0.12em]">Apodo</span>
+                    </div>
+                    <div>
+                        <p class="mb-1 text-xs font-medium uppercase tracking-[0.18em] text-white/60">Válida hasta</p>
+                        <span class="font-mono text-sm font-semibold tracking-wider">MM/AA</span>
+                    </div>
+                    <span role="img" aria-label="Pago sin contacto" class="text-white/75">
+                        <svg class="size-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                            stroke-linecap="round" aria-hidden="true">
+                            <path d="M8 9a5 5 0 0 1 0 6M11 6a9 9 0 0 1 0 12M14 3a13 13 0 0 1 0 18" />
+                        </svg>
+                    </span>
+                </div>
+            </article>
+
+            <article aria-label="Tarjeta credito Iguana Bank"
+                class="credito-acento">
+
+                <div id="circulos" aria-hidden="true" class="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
+                    <div id="circulo1" class="absolute -right-20 -top-32 size-80 rounded-full border border-accent/15 bg-accent/10"></div>
+                    <div id="circulo2" class="absolute -bottom-48 right-16 size-80 rounded-full border border-white/10 bg-white/5"></div>
+                </div>
+
+                <img class="credito-logo" src="../../assets/SVG/logo.svg" alt="Símbolo de Iguana Bank">
+
+                <div class="flex items-start justify-between gap-4">
+                    <div id="id-banco" class="flex items-center gap-3">
+                        <img src="../../assets/SVG/tarjetas/noun_cardchip_2332267.svg" alt="Chip de la tarjeta"
+                            class="w-11 rounded-md bg-white/90 p-1.5">
+                        <h3 class="text-lg font-bold tracking-wide">Iguana Bank</h3>
+                    </div>
+                    <span class="rounded-pill border border-white/20 px-3 py-1 text-xs font-semibold uppercase tracking-[0.18em] text-white/75">Crédito</span>
+                </div>
+
+                <div>
+                    <p class="mb-2 text-xs font-medium uppercase tracking-[0.2em] text-white/60">Número de tarjeta</p>
+                    <p id="numero-tarjeta" class="font-mono text-base tracking-widest whitespace-nowrap sm:text-2xl">•••• •••• •••• 0000s</p>
+                </div>
+
+                <div class="flex flex-wrap items-end justify-between gap-x-8 gap-y-4">
+                    <div id="apodo-espacio">
+                        <span id="apodo" class="text-sm font-semibold uppercase tracking-[0.12em]"><Apodo></Apodo></span>
                     </div>
                     <div>
                         <p class="mb-1 text-xs font-medium uppercase tracking-[0.18em] text-white/60">Válida hasta</p>
@@ -155,8 +195,38 @@
             </article>
         </section>
 
-        <section id="resumen-usuario" class="mx-auto w-full max-w-5xl scroll-mt-24 px-6 py-10 sm:px-10">
+        <section id="resumen-usuario" class="mx-auto w-full max-w-5xl scroll-mt-24 px-6 py-10 sm:px-10 bg-white/5 rounded-card">
+            <div id="resumen-usuario-content" class="flex flex-col items-center gap-6 sm:flex-row sm:items-start sm:justify-between">
+                <div id="ingresos">
+                    <button id="ingresos-button" class="mb-4 rounded-pill bg-accent px-6 py-3 font-semibold text-[#121622] transition-colors hover:bg-accent/70">Ver ingresos</button>
+                    <h2 class="text-lg font-bold text-white">Ingresos</h2>
+                    <div id="ingresos-list" class="flex flex-col gap-2">
+                        <span id="ingreso-1" class="text-2xl font-bold text-white">$0.00</span>
+                        <span id="ingreso-2" class="text-2xl font-bold text-white">$0.00</span>
+                        <span id="ingreso-3" class="text-2xl font-bold text-white">$0.00</span>
+                        <span id="ingreso-4" class="text-2xl font-bold text-white">$0.00</span>
+                    </div>
+                </div>
+                <div id="egresos">
+                    <button id="egresos-button" class="mb-4 rounded-pill bg-accent px-6 py-3 font-semibold text-[#121622] transition-colors hover:bg-accent/70">Ver egresos</button>
+                    <h2 class="text-lg font-bold text-white">Egresos</h2>
+                    <div id="egresos-list" class="flex flex-col gap-2">
+                        <span id="egreso-1" class="text-2xl font-bold text-white">$0.00</span>
+                        <span id="egreso-2" class="text-2xl font-bold text-white">$0.00</span>
+                        <span id="egreso-3" class="text-2xl font-bold text-white">$0.00</span>
+                        <span id="egreso-4" class="text-2xl font-bold text-white">$0.00</span>
+                    </div>
+                </div>
+                <div id="historial">
+                    <button id="historial-button" class="mb-4 rounded-pill bg-accent px-6 py-3 font-semibold text-[#121622] transition-colors hover:bg-accent/70">Ver historial</button>
+                    <h2 class="text-lg font-bold text-white">Historial</h2>
+                    <div id="historial-list">
+                    </div>
+                </div>
+            </div>
         </section>
+
+
     </main>
 
     <footer class="bg-footer px-6 py-12 sm:px-10 lg:px-20">
@@ -204,5 +274,4 @@
     </footer>
 
 </body>
-
 </html>

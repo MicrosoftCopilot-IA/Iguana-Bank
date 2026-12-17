@@ -13,6 +13,7 @@
   --color-info: #0091D4;
 
   --color-white: #FFFFFF;
+  --color-footer: #0E1016;
   --color-gray-100: #F0F1F0;
   --color-gray-200: #DFE2E7;
   --color-gray-300: #AAB2C0;
@@ -27,11 +28,13 @@
 :root {
   --bg: var(--color-secondary);        
   --surface: var(--color-tertiary);    
-  --footer: #0E1016;                   
+  --footer: var(--color-footer);
   --text: var(--color-white);
+  --secondary-text: var(--color-footer);
   --muted: var(--color-gray-300);
   --on-accent: var(--color-secondary); 
   --border: var(--color-gray-400);
+  --primary: var(--color-accent);
 }
 
 @theme inline {
@@ -49,5 +52,188 @@
     background-color: var(--bg);
     color: var(--text);
     font-family: var(--font-sans);
+  }
+}
+
+/* Tarjetas de débito */
+.debito-clasica,
+.debito-blanca,
+.debito-acento {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  width: 100%;
+  max-width: 28rem;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 2rem;
+  margin-inline: auto;
+  overflow: hidden;
+  border-radius: var(--radius-card, 24px);
+  padding: 1.5rem;
+}
+
+.debito-clasica {
+  border: 1px solid rgb(255 255 255 / 10%);
+  background: linear-gradient(135deg, var(--surface), var(--footer));
+  color: #fff;
+  box-shadow: 0 25px 50px -12px rgb(0 0 0 / 40%);
+}
+
+.debito-blanca {
+  border: 1px solid #dfe2e7;
+  background: #fff;
+  color: #121622;
+  box-shadow: 0 25px 50px -12px #323232;
+}
+
+.debito-blanca *:not(img) {
+  color: #121622;
+}
+
+.debito-blanca #circulo1 {
+  border-color: rgb(230 255 0 / 30%);
+  background-color: rgb(230 255 0 / 15%);
+}
+
+.debito-blanca #circulo2 {
+  border-color: rgb(18 22 34 / 10%);
+  background-color: rgb(18 22 34 / 5%);
+}
+
+.debito-acento {
+  background: linear-gradient(135deg, #b9cd01, var(--surface));
+  color: #121622;
+  box-shadow: 0 25px 50px -12px rgb(230 255 0 / 20%);
+}
+
+.debita-acento *:not(img) {
+  color: #121622;
+}
+
+.debito-acento #circulo1 {
+  border-color: rgb(230 255 0 / 40%);
+  background-color: rgb(230 255 0 / 20%);
+}
+
+.debito-acento #circulo2 {
+  border-color: rgb(18 22 34 / 10%);
+  background-color: rgb(18 22 34 / 5%);
+}
+
+@media (min-width: 640px) {
+  .debito-clasica,
+  .debito-blanca,
+  .debito-acento {
+    aspect-ratio: 1.586 / 1;
+    padding: 2rem;
+  }
+}
+
+/* Tarjetas de crédito */
+.credito-clasica,
+.credito-blanca,
+.credito-acento {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  width: 100%;
+  max-width: 28rem;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 2rem;
+  margin: 2rem auto 0;
+  overflow: hidden;
+  border-radius: var(--radius-card, 24px);
+  padding: 1.5rem;
+}
+
+.credito-clasica {
+  border: 1px solid rgb(255 255 255 / 10%);
+  background: linear-gradient(135deg, var(--surface), var(--footer));
+  color: #fff;
+  box-shadow: 0 25px 50px -12px rgb(0 0 0 / 40%);
+}
+
+.credito-blanca {
+  border: 1px solid #dfe2e7;
+  background: #fff;
+  color: #121622;
+  box-shadow: 0 25px 50px -12px rgb(0 0 0 / 20%);
+}
+
+.credito-blanca *:not(img) {
+  color: #121622;
+}
+
+.credito-blanca #circulo1 {
+  border-color: rgb(230 255 0 / 30%);
+  background-color: rgb(230 255 0 / 15%);
+}
+
+.credito-blanca #circulo2 {
+  border-color: rgb(18 22 34 / 10%);
+  background-color: rgb(18 22 34 / 5%);
+}
+
+.credito-acento {
+  border: 1px solid #e6ff00;
+  background: linear-gradient(135deg, #e6ff00, #b9cd01);
+  color: #121622;
+  box-shadow: 0 25px 50px -12px rgb(230 255 0 / 25%);
+}
+
+.credito-acento *:not(img) {
+  color: #121622;
+}
+
+.credito-acento #circulo1 {
+  border-color: rgb(18 22 34 / 20%);
+  background-color: rgb(18 22 34 / 10%);
+}
+
+.credito-acento #circulo2 {
+  border-color: rgb(255 255 255 / 35%);
+  background-color: rgb(255 255 255 / 15%);
+}
+
+.credito-logo {
+  position: absolute;
+  z-index: 0;
+  top: 50%;
+  left: 50%;
+  width: 46%;
+  max-width: 12rem;
+  height: auto;
+  transform: translate(-50%, -50%);
+  opacity: 0.24;
+  pointer-events: none;
+}
+
+.credito-clasica .credito-logo {
+  filter: brightness(0) invert(1);
+}
+
+.credito-blanca .credito-logo {
+  opacity: 0.16;
+}
+
+.credito-acento .credito-logo {
+  opacity: 0.2;
+}
+
+.credito-clasica > :not(#circulos):not(.credito-logo),
+.credito-blanca > :not(#circulos):not(.credito-logo),
+.credito-acento > :not(#circulos):not(.credito-logo) {
+  position: relative;
+  z-index: 1;
+}
+
+@media (min-width: 640px) {
+  .credito-clasica,
+  .credito-blanca,
+  .credito-acento {
+    aspect-ratio: 1.586 / 1;
+    padding: 2rem;
   }
 }
