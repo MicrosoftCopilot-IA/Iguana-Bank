@@ -16,7 +16,7 @@
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
 </head>
 
-<body class="bg-bg text-text font-sans antialiased">
+<body class="bg-[#121622] text-text font-sans antialiased">
     <header class="group sticky top-0 z-50 border border-white/10 bg-bg/80 backdrop-blur md:rounded-b-2xl">
 
         <input type="checkbox" id="menu-toggle" class="sr-only" aria-label="Abrir o cerrar menú" />
@@ -24,7 +24,7 @@
         <div class="flex h-20 items-center justify-between">
 
             <div class="flex items-center gap-3 px-6 sm:px-10 lg:px-20">
-                <img src="assets/SVG/logo.svg" alt="" class="h-10 w-10 brightness-0 invert sm:h-12 sm:w-12" />
+                <img src="../../assets/SVG/logo.svg" alt="" class="h-10 w-10 brightness-0 invert sm:h-12 sm:w-12" />
                 <a href="#home" class="text-2xl font-black text-accent transition-colors duration-300 hover:text-white">
                     Iguana <span class="text-sm font-bold text-text">Bank</span>
                 </a>
@@ -90,7 +90,134 @@
         </nav>
     </header>
 
+    <main>
+        <section id="espacio-usuario" aria-labelledby="titulo-usuario"
+            class="mx-auto w-full max-w-5xl px-6 py-14 sm:px-10 lg:py-20">
+            <div id="saludo" class="mb-7 flex flex-col items-center justify-center gap-4">
+                <h1 class="text-3xl text-white font-bold tracking-tight text-slate-900 sm:text-4xl lg:text-7xl">
+                    ¡Bienvenido <span id="nombre-usuario">Usuario</span>!</h1>
+                <p class="text-lg text-slate-600 text-white lg:text-3xl">Tu saldo actual: $ <span id="saldo"></span></p>
+            </div>
+        </section>
+
+        <section id="t-debito" aria-labelledby="titulo-debito"
+            class="mx-auto w-full max-w-5xl px-6 py-14 sm:px-10 lg:py-10">
+            <div class="mb-7 flex flex-wrap items-end justify-between gap-4">
+                <div>
+                    <p class="mb-2 text-sm font-semibold uppercase tracking-[0.2em] text-slate-500">Tu medio de pago</p>
+                    <h2 id="titulo-debito" class="text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">Tarjeta
+                        débito</h2>
+                </div>
+                <div id="tipo-tarjeta"
+                    class="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-4 py-2 text-sm font-semibold text-slate-700 shadow-sm">
+                    <svg class="size-4 text-lime-600" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2" aria-hidden="true">
+                        <path d="M3 7h18M5 4h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z" />
+                        <path d="M7 16h4" />
+                    </svg>
+                    <span id="tipo">Débito</span>
+                </div>
+            </div>
+
+            <article aria-label="Tarjeta débito Iguana Bank"
+                class="relative isolate mx-auto w-full max-w-2xl overflow-hidden rounded-3xl bg-gradient-to-br from-slate-900 via-slate-800 to-slate-700 p-6 text-white shadow-2xl shadow-slate-900/20 sm:rounded-[2rem] sm:p-9">
+                <div id="circulos" aria-hidden="true"
+                    class="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
+                    <div id="circulo1"
+                        class="absolute -right-20 -top-32 size-80 rounded-full border border-lime-300/15 bg-lime-300/10">
+                    </div>
+                    <div id="circulo2"
+                        class="absolute -bottom-48 right-16 size-80 rounded-full border border-white/10 bg-white/5">
+                    </div>
+                </div>
+
+                <div class="flex items-start justify-between gap-4">
+                    <div id="id-banco" class="flex items-center gap-3">
+                        <img src="../../assets/SVG/tarjetas/noun_cardchip_2332267.svg" alt="Chip de la tarjeta"
+                            class="w-12 rounded-md bg-white/90 p-1.5">
+                        <h3 class="text-lg font-bold tracking-wide sm:text-xl">Iguana Bank</h3>
+                    </div>
+                    <span
+                        class="rounded-full border border-white/20 px-3 py-1 text-xs font-semibold uppercase tracking-[0.18em] text-white/75">Débito</span>
+                </div>
+
+                <div class="mt-9">
+                    <p class="mb-2 text-xs font-medium uppercase tracking-[0.2em] text-white/60">Número de tarjeta</p>
+                    <p class="font-mono text-xl tracking-[0.12em] sm:text-2xl">•••• &nbsp;•••• &nbsp;•••• &nbsp;0000</p>
+                </div>
+
+                <div class="mt-8 flex flex-wrap items-end justify-between gap-x-8 gap-y-5">
+                    <div id="apodo-espacio">
+                        <p class="mb-1 text-xs font-medium uppercase tracking-[0.18em] text-white/60">Titular</p>
+                        <span id="apodo" class="text-sm font-semibold uppercase tracking-[0.12em] sm:text-base">Mi
+                            tarjeta</span>
+                    </div>
+                    <div>
+                        <p class="mb-1 text-xs font-medium uppercase tracking-[0.18em] text-white/60">Válida hasta</p>
+                        <span class="font-mono text-sm font-semibold tracking-wider">MM/AA</span>
+                    </div>
+                    <span aria-label="Pago sin contacto" class="text-white/75">
+                        <svg class="size-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                            stroke-linecap="round" aria-hidden="true">
+                            <path d="M8 9a5 5 0 0 1 0 6M11 6a9 9 0 0 1 0 12M14 3a13 13 0 0 1 0 18" />
+                        </svg>
+                    </span>
+                </div>
+            </article>
+        </section>
+
+        <section id="resumen-usuario">
+            
+        </section>
+    </main>
 
 </body>
+
+<footer class="bg-footer px-6 py-12 sm:px-10 lg:px-20">
+    <div class="mx-auto flex max-w-6xl flex-col items-center gap-8 md:flex-row md:justify-between">
+        <a href="../pages/index.html#home" class="flex items-center gap-3">
+            <img src="../../assets/SVG/logo.svg" alt="" class="size-6 brightness-0 invert">
+            <span class="text-xl font-black text-accent">Iguana <span
+                    class="text-sm font-bold text-white">Bank</span></span>
+        </a>
+
+        <nav aria-label="Pie de página" class="flex gap-6 text-sm font-medium text-muted">
+            <a href="../pages/index.html#about" class="transition-colors hover:text-accent">Nosotros</a>
+            <a href="../pages/index.html#products" class="transition-colors hover:text-accent">Productos</a>
+            <a href="../pages/index.html#benefits" class="transition-colors hover:text-accent">Beneficios</a>
+        </nav>
+
+        <ul class="flex gap-3">
+            <li>
+                <a href="https://www.instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Instagram"
+                    class="grid size-10 place-items-center rounded-full bg-surface transition-colors hover:bg-accent">
+                    <img src="../../assets/SVG/redes sociales/instagram.svg" alt="" class="size-5 brightness-0 invert">
+                </a>
+            </li>
+            <li>
+                <a href="https://whatsapp.com" target="_blank" rel="noopener noreferrer" aria-label="X"
+                    class="grid size-10 place-items-center rounded-full bg-surface transition-colors hover:bg-accent">
+                    <img src="../../assets/SVG/redes sociales/whatsapp.svg" alt="" class="size-5 brightness-0 invert">
+                </a>
+            </li>
+            <li>
+                <a href="https://www.facebook.com" target="_blank" rel="noopener noreferrer" aria-label="Facebook"
+                    class="grid size-10 place-items-center rounded-full bg-surface transition-colors hover:bg-accent">
+                    <img src="../../assets/SVG/redes sociales/facebook.svg" alt="" class="size-5 brightness-0 invert">
+                </a>
+            </li>
+            <li>
+                <a href="https://co.linkedin.com" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"
+                    class="grid size-10 place-items-center rounded-full bg-surface transition-colors hover:bg-accent">
+                    <img src="../../assets/SVG/redes sociales/linkedin.svg" alt="" class="size-5 brightness-0 invert">
+                </a>
+            </li>
+        </ul>
+    </div>
+
+    <p class="mt-10 text-center text-xs text-muted">© 2026 Iguana Bank. Todos los derechos reservados.</p>
+
+
+</footer>
 
 </html>
