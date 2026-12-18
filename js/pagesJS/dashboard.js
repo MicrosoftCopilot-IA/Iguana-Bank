@@ -21,7 +21,6 @@ const WEAK_PINS = [
   '3210', '4321', '5432', '6543', '7654', '8765', '9876'
 ];
 
-const app = document.getElementById('app');
 const formSection = document.getElementById('nueva-tarjeta');
 const dashboardSections = ['espacio-usuario', 't-debito', 'resumen-usuario']
   .map((id) => document.getElementById(id));
@@ -146,10 +145,25 @@ function renderCards() {
   list.innerHTML = cards.map(cardTemplate).join('');
 }
 
+function updateCardPreview() {
+  const type = form.querySelector('input[name="tipo"]:checked').value;
+  const color = form.querySelector('input[name="color"]:checked').value;
+
+  preview.classList.remove('debito-acento', 'credito-acento', ...Object.values(PREVIEW_COLORS));
+  preview.classList.add(type === 'credito' ? 'credito-acento' : 'debito-acento', PREVIEW_COLORS[color]);
+  previewType.textContent = type === 'credito' ? 'Crédito' : 'Débito';
+  previewNickname.textContent = form.elements.namedItem('apodo').value.trim() || 'Mi tarjeta';
+  previewLogo.classList.toggle('hidden', type !== 'credito');
+}
+
 function showView(hasCards) {
   dashboardSections.forEach((section) => section.classList.toggle('hidden', !hasCards));
   formSection.classList.toggle('hidden', hasCards);
 }
+
+form.addEventListener('input', updateCardPreview);
+form.addEventListener('change', updateCardPreview);
+updateCardPreview();
 
 form.addEventListener('submit', async (event) => {
   event.preventDefault();
@@ -196,6 +210,7 @@ form.addEventListener('submit', async (event) => {
     cards.push(created);
     renderCards();
     form.reset();
+    updateCardPreview();
     showView(true);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   } catch (error) {
@@ -239,4 +254,4 @@ async function init() {
   showView(cards.length > 0);
 }
 
-init().finally(() => app.classList.remove('invisible'));
+init();

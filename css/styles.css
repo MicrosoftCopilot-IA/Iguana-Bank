@@ -352,3 +352,27 @@
 #lista-tarjetas .credito-acento {
   margin-top: 0;
 }
+
+.tarjeta-preview.card-preview-amarillo {
+  border: 1px solid #e6ff00;
+  background: linear-gradient(135deg, #e6ff00, #b9cd01);
+}
+
+.tarjeta-preview.card-preview-blanco {
+  border: 1px solid rgb(18 22 34 / 20%);
+  background: linear-gradient(135deg, #fff, #e5e7eb);
+}
+
+.tarjeta-preview.card-preview-negro {
+  border: 1px solid rgb(255 255 255 / 20%);
+  background: linear-gradient(135deg, #303030, #050505);
+}
+
+.tarjeta-preview.card-preview-amarillo *:not(img),
+.tarjeta-preview.card-preview-blanco *:not(img) {
+  color: #121622;
+}
+
+.tarjeta-preview.card-preview-negro *:not(img) {
+  color: #fff;
+}
