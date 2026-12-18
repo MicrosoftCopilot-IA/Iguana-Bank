@@ -4,21 +4,22 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ingresa | Iguana Bank</title>
-
+    <title>Iniciar sesión | Iguana Bank</title>
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
     <script>
-
         fetch('../../css/styles.css')
-            .then((res) => res.text())
+            .then((res) => {
+                if (!res.ok) throw new Error('No se pudieron cargar los estilos.');
+                return res.text();
+            })
             .then((css) => {
                 const style = document.createElement('style');
                 style.type = 'text/tailwindcss';
                 style.textContent = css;
                 document.head.appendChild(style);
-            });
+            })
+            .catch((error) => console.error(error));
     </script>
-
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@200..800&display=swap" rel="stylesheet">
@@ -27,11 +28,12 @@
 
 <body class="bg-bg text-text font-sans antialiased">
     <main class="grid min-h-screen place-items-center px-6 py-10">
-        <section aria-labelledby="titulo-login"
-            class="w-full max-w-md rounded-card border border-white/10 bg-surface p-8 sm:p-10">
-
+        <section id="formulario" aria-labelledby="titulo-login"
+            class="w-full max-w-lg rounded-card border border-white/10 bg-surface p-8 sm:p-10">
             <header class="mb-8 flex flex-col items-center gap-3">
-                <img src="../../assets/SVG/logo.svg" alt="Logo de Iguana Bank" class="size-20">
+                <a href="../../index.html" aria-label="Volver a Iguana Bank">
+                    <img src="../../assets/SVG/logo.svg" alt="Logo de Iguana Bank" class="size-20 brightness-0 invert">
+                </a>
                 <h1 class="font-logo text-2xl text-accent">Iguana Bank</h1>
             </header>
 
@@ -76,19 +78,22 @@
                 <p id="mensaje-formulario" class="text-sm" role="status" aria-live="polite"></p>
 
                 <button type="submit"
-                    class="mt-2 w-full cursor-pointer rounded-pill bg-accent px-6 py-3 text-sm font-bold text-on-accent transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">
+                    class="w-full cursor-pointer rounded-pill bg-accent px-6 py-3 text-sm font-bold text-on-accent transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">
                     Iniciar sesión →
                 </button>
             </form>
 
             <p class="mt-8 text-center text-sm text-muted">
                 ¿No tienes cuenta?
-                <a href="register.html"
-                    class="font-semibold text-accent underline-offset-4 hover:underline">Crear cuenta</a>
+                <a href="register.html" class="font-semibold text-accent underline-offset-4 hover:underline">Crear cuenta</a>
             </p>
         </section>
     </main>
+<<<<<<< HEAD
     <script type="module" src="../../js/login/login.js"></script>
+=======
+    <script type="module" src="../../js/pagesJS/login.js"></script>
+>>>>>>> 9f13e3f6cf24edaa356b8779b055533f57240a29
 </body>
 
 </html>
