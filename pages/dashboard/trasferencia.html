@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Iniciar sesión | Iguana Bank</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <script>
+        fetch('../../css/styles.css')
+            .then((res) => {
+                if (!res.ok) throw new Error('No se pudieron cargar los estilos.');
+                return res.text();
+            })
+            .then((css) => {
+                const style = document.createElement('style');
+                style.type = 'text/tailwindcss';
+                style.textContent = css;
+                document.head.appendChild(style);
+            })
+            .catch((error) => console.error(error));
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@200..800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Bungee&display=swap" rel="stylesheet">
+</head>
+
+<section id="transferencias" aria-labelledby="titulo-transferencias"
+    class="mx-auto w-full max-w-5xl scroll-mt-24 px-6 py-10 sm:px-10">
+
+    <header class="mb-8 text-center">
+        <p class="mb-2 text-sm font-semibold text-accent">Transferencias</p>
+        <h2 id="titulo-transferencias" class="text-3xl font-bold tracking-tight sm:text-4xl">Envía dinero a otra cuenta</h2>
+        <p class="mt-2 text-muted">Busca la cuenta destino por su número y confirma antes de enviar.</p>
+    </header>
+
+    <form id="form-transferencia" novalidate
+        class="mx-auto flex max-w-xl flex-col gap-5 rounded-card border border-white/10 bg-surface p-6 sm:p-8">
+
+        <div class="flex flex-col gap-2">
+            <label for="cuenta-origen" class="text-sm font-semibold">Desde</label>
+            <select id="cuenta-origen" name="origen"
+                class="w-full rounded-xl border border-white/10 bg-bg px-4 py-3 text-sm text-text focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/40">
+                <option>Cargando cuentas...</option>
+            </select>
+            <p id="saldo-origen" class="text-xs text-muted"></p>
+        </div>
+
+        <div class="flex flex-col gap-2">
+            <label for="cuenta-destino" class="text-sm font-semibold">Número de cuenta destino</label>
+            <div class="flex gap-3">
+                <input type="text" id="cuenta-destino" name="destino" inputmode="numeric" autocomplete="off"
+                    placeholder="Ej. 3104 8219 1957"
+                    class="min-w-0 flex-1 rounded-xl border border-white/10 bg-bg px-4 py-3 text-sm text-text placeholder:text-muted/60 focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/40">
+                <button type="button" id="btn-buscar"
+                    class="cursor-pointer rounded-xl border border-white/10 bg-bg px-5 text-sm font-semibold transition-colors hover:bg-bg/60 disabled:cursor-not-allowed disabled:opacity-60">
+                    Buscar
+                </button>
+            </div>
+            <p id="resultado-destino" role="status" class="hidden rounded-xl border px-4 py-3 text-sm"></p>
+        </div>
+
+        <div class="flex flex-col gap-2">
+            <label for="monto" class="text-sm font-semibold">Monto a transferir</label>
+            <div class="flex overflow-hidden rounded-xl border border-white/10 bg-bg focus-within:border-accent focus-within:ring-2 focus-within:ring-accent/40">
+                <span class="flex items-center border-r border-white/10 px-4 text-sm text-muted">$COP</span>
+                <input type="text" id="monto" name="monto" inputmode="numeric" autocomplete="off" placeholder="50.000"
+                    class="w-full min-w-0 bg-transparent px-4 py-3 text-sm text-text placeholder:text-muted/60 focus:outline-none">
+            </div>
+        </div>
+
+        <div class="flex flex-col gap-2">
+            <label for="concepto" class="text-sm font-semibold">
+                Concepto <span class="font-normal text-muted">(opcional)</span>
+            </label>
+            <input type="text" id="concepto" name="concepto" maxlength="40" placeholder="Ej. Arriendo de diciembre"
+                class="w-full rounded-xl border border-white/10 bg-bg px-4 py-3 text-sm text-text placeholder:text-muted/60 focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/40">
+        </div>
+
+        <p id="form-transferencia-error" role="alert"
+            class="hidden rounded-xl border border-error/50 bg-error/10 px-4 py-3 text-sm"></p>
+
+        <button type="submit"
+            class="w-full cursor-pointer rounded-pill bg-accent px-6 py-3 text-sm font-bold text-on-accent transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white disabled:cursor-not-allowed disabled:opacity-60">
+            Continuar →
+        </button>
+    </form>
+</section>
