@@ -1,29 +1,19 @@
 {
   "usuarios": [
     {
-      "id": 1,
-      "nombre": "json-server",
-      "documento": "typicode",
-      "fecha-nacimiento": "json-server",
-      "edad": "json-server",
-      "email": "json-server",
-      "celular": "json-server",
-      "contrasena": "json-server"
+      "nombre": "jose",
+      "documento": "1124400022",
+      "fecha-nacimiento": "2007-10-30",
+      "edad": 19,
+      "celular": "3117403211",
+      "email": "idtrash023@gmail.com",
+      "contrasena": "1dcebc45aece313b0df9fbdd449b2f40:1753e7fe6347d5eadead837a4b962e6b801c7c4416d93d88b1658fa8ba621e8e",
+      "rol": "client",
+      "createdAt": "2026-12-18T01:48:47.521Z",
+      "id": 1
     }
   ],
-  "cuentas": [
-    {
-      "id": 1,
-      "idUsuario": 1,
-      "saldo": 1
-    }
-  ],
-  "bolsillos": {
-    "id": "typicode",
-    "idCuenta": "json-server",
-    "nombre": "json-server",
-    "saldo": "json-server"
-  }
-
-  
+  "cuentas": [],
+  "bolsillos": [],
+  "cards": []
 }

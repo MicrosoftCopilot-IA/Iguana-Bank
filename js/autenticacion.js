@@ -1,5 +1,5 @@
 import { createUser, getUsers } from "./api.js";
-import { saveSession } from "./sesion.js";
+import { saveSession } from "./session.js";
 
 const PBKDF2_ITERATIONS = 210_000;
 const encoder = new TextEncoder();
