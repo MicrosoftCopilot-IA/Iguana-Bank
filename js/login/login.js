@@ -1,54 +1,43 @@
-import { getUserByEmail } from "../api.js";
+import { login } from "../autenticacion.js";
+import { setupPasswordToggles } from "./password-toggle.js";
 
-const form = document.querySelector("#formulario form");
-const boton = form.querySelector('button[type="submit"]');
+setupPasswordToggles();
 
-// Debe ser el mismo algoritmo que usas al registrar
-async function hashPassword(password) {
-  const data = new TextEncoder().encode(password);
-  const buffer = await crypto.subtle.digest("SHA-256", data);
-  return [...new Uint8Array(buffer)]
-    .map((b) => b.toString(16).padStart(2, "0"))
-    .join("");
+const form = document.getElementById("form-login");
+const message = document.getElementById("mensaje-formulario");
+
+function showMessage(text, isError = false) {
+  message.textContent = text;
+  message.classList.toggle("text-red-300", isError);
+  message.classList.toggle("text-green-300", !isError);
 }
 
-// Deja solo los últimos 10 dígitos (ignora espacios y +57)
-const limpiarCelular = (valor) => String(valor).replace(/\D/g, "").slice(-10);
+const params = new URLSearchParams(window.location.search);
+const identifierField = form.elements.namedItem("identificador");
+if (params.has("correo")) identifierField.value = params.get("correo");
+if (params.has("registro")) showMessage("Tu cuenta fue creada. Ingresa con tus datos.");
 
-function mostrarError(mensaje) {
-  Swal.fire({ icon: "error", title: "No pudimos ingresar", text: mensaje });
-}
-
-form.addEventListener("submit", async (e) => {
-  e.preventDefault();
-
-  const correo = form.correo.value.trim().toLowerCase();
-  const celular = limpiarCelular(form.celular.value);
-  const password = form.password.value;
-
-  if (!correo || !celular || !password) return mostrarError("Completa todos los campos.");
-  if (celular.length !== 10) return mostrarError("El celular debe tener 10 dígitos.");
-  if (password.length < 8) return mostrarError("La contraseña debe tener mínimo 8 caracteres.");
-
-  boton.disabled = true; // evita doble clic
+form.addEventListener("submit", async (event) => {
+  event.preventDefault();
+  const button = form.querySelector('button[type="submit"]');
+  button.disabled = true;
 
   try {
-    const user = await getUserByEmail(correo);
-    const hash = await hashPassword(password);
-
-    if (!user || limpiarCelular(user.phone) !== celular || user.password !== hash) {
-      return mostrarError("Correo, celular o contraseña incorrectos.");
-    }
-
-    // La sesión se guarda sin la contraseña
-    const { password: _, ...sesion } = user;
-    localStorage.setItem("session", JSON.stringify(sesion));
-
-    window.location.replace("home.html");
+    const data = Object.fromEntries(new FormData(form).entries());
+    await login(data.identificador, data.password);
+    showMessage("Inicio de sesión exitoso. Te llevamos al panel…");
+    window.setTimeout(() => {
+      window.location.href = "../dashboard/dashboard.html";
+    }, 500);
   } catch (error) {
-    console.error(error);
-    mostrarError("No hay conexión con el servidor.");
+    console.error("No se pudo iniciar sesión:", error);
+    showMessage(
+      error instanceof TypeError
+        ? "No pudimos conectar con el servidor. Verifica que la API esté activa."
+        : error.message,
+      true
+    );
   } finally {
-    boton.disabled = false;
+    button.disabled = false;
   }
 });
