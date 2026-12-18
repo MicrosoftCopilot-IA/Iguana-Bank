@@ -14,8 +14,7 @@ const WEAK_PINS = [
   '3210', '4321', '5432', '6543', '7654', '8765', '9876'
 ];
 
-const formSection = document.getElementById('nueva-tarjeta');
-const dashboardSections = ['espacio-usuario', 't-debito', 'resumen-usuario']
+const dashboardSections = ['espacio-usuario', 't-debito']
   .map((id) => document.getElementById(id));
 const form = document.getElementById('form-tarjeta');
 const errorBox = document.getElementById('form-tarjeta-error');
@@ -131,9 +130,29 @@ function updateCardPreview() {
   previewLogo.classList.toggle('hidden', type !== 'credito');
 }
 
+function updateCardAvailability() {
+  const title = document.getElementById('titulo-nueva-tarjeta');
+  const availableType = ['debito', 'credito'].find(
+    (type) => !cards.some((card) => card.type === type)
+  );
+
+  if (!availableType) {
+    title.textContent = 'Ya tienes el máximo de dos tarjetas';
+    return;
+  }
+
+  if (cards.length === 0) {
+    title.textContent = `¡Bienvenido, ${user.name.trim().split(/\s+/)[0]}! Solicita tu primera tarjeta`;
+    return;
+  }
+
+  const typeInput = form.querySelector(`input[name="tipo"][value="${availableType}"]`);
+  typeInput.checked = true;
+  title.textContent = `Solicita tu tarjeta de ${availableType === 'credito' ? 'crédito' : 'débito'}`;
+}
+
 function showView(hasCards) {
   dashboardSections.forEach((section) => section.classList.toggle('hidden', !hasCards));
-  formSection.classList.toggle('hidden', hasCards);
 }
 
 form.addEventListener('input', updateCardPreview);
@@ -145,6 +164,17 @@ form.addEventListener('submit', async (event) => {
   clearError();
 
   const data = new FormData(form);
+  const type = data.get('tipo');
+
+  if (cards.length >= 2) {
+    showError('Ya tienes el máximo de dos tarjetas: una de débito y una de crédito.');
+    return;
+  }
+  if (cards.some((card) => card.type === type)) {
+    showError(`Ya tienes una tarjeta de ${type === 'credito' ? 'crédito' : 'débito'}. Solo puedes crear una de cada tipo.`);
+    return;
+  }
+
   const pin = data.get('pin');
 
   if (!/^\d{4}$/.test(pin)) {
@@ -159,8 +189,6 @@ form.addEventListener('submit', async (event) => {
     showError('Ese PIN es muy fácil de adivinar. Elige otro.', 'pin');
     return;
   }
-
-  const type = data.get('tipo');
 
   submitBtn.disabled = true;
   submitBtn.textContent = 'Creando tarjeta...';
@@ -185,6 +213,8 @@ form.addEventListener('submit', async (event) => {
     cards.push(created);
     renderCards();
     form.reset();
+    form.elements.namedItem('nombre').value = user.name;
+    updateCardAvailability();
     updateCardPreview();
     showView(true);
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -211,8 +241,6 @@ async function init() {
   const firstName = user.name.trim().split(' ')[0];
   document.getElementById('nombre-usuario').textContent = firstName;
   document.getElementById('nombre-titular').value = user.name;
-  document.getElementById('titulo-nueva-tarjeta').textContent = `¡Bienvenido, ${firstName}! Solicita tu primera tarjeta`;
-
   document.getElementById('titulo-debito').textContent = 'Tus tarjetas';
   document.getElementById('tipo-tarjeta')?.remove();
 
@@ -226,6 +254,7 @@ async function init() {
   }
 
   renderCards();
+  updateCardAvailability();
   showView(cards.length > 0);
 }
 
