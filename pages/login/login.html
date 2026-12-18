@@ -40,40 +40,40 @@
                 <p class="mt-2 text-sm text-muted">Sigamos gestionando tus finanzas en pocos minutos.</p>
             </div>
 
-            <form action="/login" method="POST" class="flex flex-col gap-5">
+            <form id="form-login" class="flex flex-col gap-5">
 
                 <div class="flex flex-col gap-2">
-                    <label for="correo" class="text-sm font-semibold">Correo electrónico</label>
-                    <input type="email" id="correo" name="correo" placeholder="Ej. ana.perez@correo.com"
-                        autocomplete="email" required
+                    <label for="identificador" class="text-sm font-semibold">Correo electrónico o celular</label>
+                    <input type="text" id="identificador" name="identificador"
+                        placeholder="Ej. ana.perez@correo.com o 300 123 4567"
+                        autocomplete="username" required
                         class="w-full rounded-xl border border-white/10 bg-bg px-4 py-3 text-sm text-text placeholder:text-muted/60 focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/40">
-                </div>
-
-                <div class="flex flex-col gap-2">
-                    <label for="celular" class="text-sm font-semibold">Celular</label>
-                    <div
-                        class="flex overflow-hidden rounded-xl border border-white/10 bg-bg focus-within:border-accent focus-within:ring-2 focus-within:ring-accent/40">
-                        <span class="flex items-center gap-2 border-r border-white/10 px-4 text-sm text-muted">
-                            <svg width="24" height="16" viewBox="0 0 3 2" aria-hidden="true"
-                                class="h-4 w-6 rounded-sm">
-                                <rect width="3" height="1" y="0" fill="#FCD116" />
-                                <rect width="3" height="0.5" y="1" fill="#003893" />
-                                <rect width="3" height="0.5" y="1.5" fill="#CE1126" />
-                            </svg>
-                            <span>+57</span>
-                        </span>
-                        <input type="tel" id="celular" name="celular" placeholder="300 123 4567"
-                            autocomplete="tel-national" required
-                            class="w-full bg-transparent px-4 py-3 text-sm text-text placeholder:text-muted/60 focus:outline-none">
-                    </div>
                 </div>
 
                 <div class="flex flex-col gap-2">
                     <label for="password" class="text-sm font-semibold">Contraseña</label>
-                    <input type="password" id="password" name="password" minlength="8"
-                        placeholder="Mínimo 8 caracteres" autocomplete="current-password" required
-                        class="w-full rounded-xl border border-white/10 bg-bg px-4 py-3 text-sm text-text placeholder:text-muted/60 focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/40">
+                    <div class="relative">
+                        <input type="password" id="password" name="password" minlength="8"
+                            placeholder="Mínimo 8 caracteres" autocomplete="current-password" required
+                            class="w-full rounded-xl border border-white/10 bg-bg px-4 py-3 pr-14 text-sm text-text placeholder:text-muted/60 focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/40">
+                        <button type="button" data-password-toggle aria-controls="password" aria-label="Mostrar contraseña"
+                            aria-pressed="false"
+                            class="absolute inset-y-0 right-0 grid place-items-center px-4 text-muted transition-colors hover:text-accent focus-visible:outline-2 focus-visible:outline-accent">
+                            <svg data-eye-show viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                                stroke-linecap="round" stroke-linejoin="round" class="size-5" aria-hidden="true">
+                                <path d="M2.5 12s3.5-6.5 9.5-6.5 9.5 6.5 9.5 6.5-3.5 6.5-9.5 6.5S2.5 12 2.5 12Z" />
+                                <circle cx="12" cy="12" r="3" />
+                            </svg>
+                            <svg data-eye-hide viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                                stroke-linecap="round" stroke-linejoin="round" class="hidden size-5" aria-hidden="true">
+                                <path d="M3 3l18 18M10.6 10.6a2 2 0 0 0 2.8 2.8" />
+                                <path d="M9.9 5.2A10.8 10.8 0 0 1 12 5c6 0 9.5 7 9.5 7a15.7 15.7 0 0 1-3.1 3.8M6.2 6.2C3.9 7.8 2.5 12 2.5 12s3.5 7 9.5 7a10 10 0 0 0 3-.5" />
+                            </svg>
+                        </button>
+                    </div>
                 </div>
+
+                <p id="mensaje-formulario" class="text-sm" role="status" aria-live="polite"></p>
 
                 <button type="submit"
                     class="mt-2 w-full cursor-pointer rounded-pill bg-accent px-6 py-3 text-sm font-bold text-on-accent transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">
@@ -88,6 +88,7 @@
             </p>
         </section>
     </main>
+    <script type="module" src="../../js/login/login.js"></script>
 </body>
 
 </html>
