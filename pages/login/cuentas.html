@@ -5,6 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Mi cuenta | Iguana Bank</title>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
     <script>
@@ -36,8 +37,7 @@
                 <span class="hidden text-sm font-semibold text-muted sm:block">Ana Pérez</span>
                 <img src="../../assets/img/perfil.jpg" alt="Foto de perfil de Ana Pérez"
                     class="size-10 rounded-full object-cover ring-2 ring-accent">
-                <a href="login.html"
-                    class="rounded-pill bg-surface px-4 py-2 text-sm font-semibold transition-colors hover:bg-surface/70">Cerrar sesión</a>
+                <a href="../pages/login.html" class="js-logout rounded-pill bg-surface px-4 py-2 text-sm font-semibold transition-colors hover:bg-surface/70">Cerrar sesión</a>
             </div>
         </div>
     </header>
@@ -247,7 +247,7 @@
             </div>
         </div>
     </div>
-
+    <script type="module" src="../../js/login/logout-confirm.js"></script>
 </body>
 
 </html>
