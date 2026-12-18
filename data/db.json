@@ -1,6 +1,34 @@
 {
-  "usuarios": [],
+  "usuarios": [
+    {
+      "nombre": "jose",
+      "documento": "1124400022",
+      "fecha-nacimiento": "2007-10-30",
+      "edad": 19,
+      "celular": "3117403211",
+      "email": "idtrash023@gmail.com",
+      "contrasena": "15b844f51f5908dc3447ed918a43ec6a:226b85ad0434b7fc2ee35eacf78993b3f951bec61037e57d9406e07c13b082b4",
+      "rol": "client",
+      "createdAt": "2026-12-18T21:28:52.823Z",
+      "id": 1
+    }
+  ],
   "cuentas": [],
   "bolsillos": [],
-  "cards": []
+  "cards": [
+    {
+      "userId": 1,
+      "holder": "Usuario Prueba",
+      "nickname": "nose",
+      "type": "debito",
+      "color": "negro",
+      "cutDay": null,
+      "number": "6634192250518435",
+      "expiresAt": "12/31",
+      "pin": "aaf758307145eca487adbaf0102659056f94e53250ac94a5f1285cdd43782400",
+      "status": "active",
+      "createdAt": "2026-12-18T21:36:58.123Z",
+      "id": 1
+    }
+  ]
 }
