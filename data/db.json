@@ -1,27 +1,6 @@
 {
-  "usuarios": [
-    {
-      "id": 1,
-      "nombre": "json-server",
-      "documento": "typicode",
-      "fecha-nacimiento": "json-server",
-      "edad": "json-server",
-      "email": "json-server",
-      "celular": "json-server",
-      "contrasena": "json-server"
-    }
-  ],
-  "cuentas": [
-    {
-      "id": 1,
-      "idUsuario": 1,
-      "saldo": 1
-    }
-  ],
-  "bolsillos": {
-    "id": "typicode",
-    "idCuenta": "json-server",
-    "nombre": "json-server",
-    "saldo": "json-server"
-  }
+  "usuarios": [],
+  "cuentas": [],
+  "bolsillos": [],
+  "cards": []
 }
