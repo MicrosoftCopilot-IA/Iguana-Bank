@@ -1,7 +1,7 @@
 import { getSession } from './session.js';
 
 const API_URL = 'http://localhost:3000';
-const LOGIN_URL = '../pages/login.html';
+const LOGIN_URL = '../../pages/login/login.html';
 
 const THEMES = {
   amarillo: 'bg-accent text-on-accent',
