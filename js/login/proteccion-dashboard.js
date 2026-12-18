@@ -1,6 +1,7 @@
 import { getSession, logout, requireSession } from "../sesion.js";
 
 const LOGIN_URL = "../login/login.html";
+const INDEX_URL = "../../index.html";
 
 if (requireSession(LOGIN_URL)) {
   const session = getSession();
@@ -10,7 +11,7 @@ if (requireSession(LOGIN_URL)) {
   document.querySelectorAll("[data-logout]").forEach((link) => {
     link.addEventListener("click", (event) => {
       event.preventDefault();
-      logout(LOGIN_URL);
+      logout(INDEX_URL);
     });
   });
 
