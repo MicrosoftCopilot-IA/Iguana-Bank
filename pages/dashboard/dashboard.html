@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | Iguana Bank</title>
+
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <script>
+        fetch('../../css/styles.css')
+            .then((res) => res.text())
+            .then((css) => {
+                const style = document.createElement('style');
+                style.type = 'text/tailwindcss';
+                style.textContent = css;
+                document.head.appendChild(style);
+            });
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@200..800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Bungee&display=swap" rel="stylesheet">
+</head>
+
+<body class="invisible bg-bg text-text font-sans antialiased">
+
+    <header class="group sticky top-0 z-50 border border-white/10 bg-bg/80 backdrop-blur md:rounded-b-2xl">
+
+        <input type="checkbox" id="menu-toggle" class="sr-only" aria-label="Abrir o cerrar menú" />
+
+        <div class="flex h-20 items-center justify-between">
+
+            <div class="flex items-center gap-3 px-6 sm:px-10 lg:px-20">
+                <img src="../../assets/SVG/logo.svg" alt="" class="h-10 w-10 brightness-0 invert sm:h-12 sm:w-12" />
+                <a href="../../index.html#home"
+                    class="text-2xl font-black text-accent transition-colors duration-300 hover:text-white">
+                    Iguana <span class="text-sm font-bold text-text">Bank</span>
+                </a>
+            </div>
+
+            <nav aria-label="Principal" class="hidden flex-1 items-center justify-end gap-7 text-sm font-medium lg:flex">
+                <a href="#t-debito"
+                    class="border-b-2 border-transparent pb-1.5 font-semibold text-muted transition-colors hover:border-accent hover:text-accent">Mis tarjetas</a>
+                <a href="#creditos"
+                    class="border-b-2 border-transparent pb-1.5 font-semibold text-muted transition-colors hover:border-accent hover:text-accent">Mis créditos</a>
+                <a href="#bolsillos"
+                    class="border-b-2 border-transparent pb-1.5 font-semibold text-muted transition-colors hover:border-accent hover:text-accent">Mis bolsillos</a>
+
+                <div class="flex h-20">
+                    <a href="../login/login.html" data-logout
+                        class="flex items-center bg-surface px-6 font-semibold text-text transition-colors hover:bg-surface/70">Cerrar sesión</a>
+                </div>
+            </nav>
+
+            <label for="menu-toggle"
+                class="mr-6 grid size-11 cursor-pointer place-items-center rounded-full text-text transition-colors hover:bg-surface group-has-focus-visible:outline-2 group-has-focus-visible:outline-accent sm:mr-10 lg:hidden">
+                <span class="sr-only">Menú</span>
+                <svg class="size-6 group-has-checked:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                    stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                    <path d="M4 7h16M4 12h16M4 17h16" />
+                </svg>
+                <svg class="hidden size-6 group-has-checked:block" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                    <path d="M6 6l12 12M18 6L6 18" />
+                </svg>
+            </label>
+        </div>
+
+        <nav aria-label="Menú móvil"
+            class="absolute inset-x-0 top-full hidden border-t border-white/10 bg-bg px-6 py-6 group-has-checked:block sm:px-10 md:rounded-b-2xl lg:group-has-checked:hidden">
+            <ul class="flex flex-col gap-1 text-base font-semibold">
+                <li><a href="#t-debito" class="block rounded-xl px-4 py-3 text-muted transition-colors hover:bg-surface hover:text-accent">Mis tarjetas</a></li>
+                <li><a href="#creditos" class="block rounded-xl px-4 py-3 text-muted transition-colors hover:bg-surface hover:text-accent">Mis créditos</a></li>
+                <li><a href="#bolsillos" class="block rounded-xl px-4 py-3 text-muted transition-colors hover:bg-surface hover:text-accent">Mis bolsillos</a></li>
+            </ul>
+
+            <div class="mt-4 border-t border-white/10 pt-6">
+                <a href="../login/login.html" data-logout
+                    class="block rounded-pill bg-surface px-6 py-3 text-center font-semibold text-text transition-colors hover:bg-surface/70">Cerrar sesión</a>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section id="espacio-usuario" aria-labelledby="titulo-usuario"
+            class="mx-auto w-full max-w-5xl px-6 pt-14 pb-6 text-center sm:px-10 lg:pt-20">
+            <div id="saludo" class="flex flex-col items-center gap-4">
+                <h1 id="titulo-usuario" class="text-3xl font-bold tracking-tight sm:text-5xl lg:text-6xl">
+                    ¡Bienvenido <span id="nombre-usuario" class="text-accent">Usuario</span>!
+                </h1>
+                <p class="text-lg text-muted lg:text-2xl">
+                    Tu saldo actual: <span class="font-bold text-text">$ <span id="saldo" class="tabular-nums"></span></span>
+                </p>
+            </div>
+        </section>
+
+        <section id="t-debito" aria-labelledby="titulo-debito"
+            class="mx-auto w-full max-w-5xl scroll-mt-24 px-6 py-10 sm:px-10">
+            <div class="mb-7 flex flex-wrap items-end justify-between gap-4">
+                <div>
+                    <p class="mb-2 text-sm font-semibold text-accent">Tu medio de pago</p>
+                    <h2 id="titulo-debito" class="text-3xl font-bold tracking-tight sm:text-4xl">Tarjeta débito</h2>
+                </div>
+                <div id="tipo-tarjeta"
+                    class="inline-flex items-center gap-2 rounded-pill border border-white/10 bg-surface px-4 py-2 text-sm font-semibold">
+                    <svg class="size-4 text-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2" aria-hidden="true">
+                        <path d="M3 7h18M5 4h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z" />
+                        <path d="M7 16h4" />
+                    </svg>
+                    <span id="tipo">Débito</span>
+                </div>
+            </div>
+
+            <article aria-label="Tarjeta débito Iguana Bank"
+                class="debito-clasica">
+
+                <div id="circulos" aria-hidden="true" class="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
+                    <div id="circulo1" class="absolute -right-20 -top-32 size-80 rounded-full border border-accent/15 bg-accent/10"></div>
+                    <div id="circulo2" class="absolute -bottom-48 right-16 size-80 rounded-full border border-white/10 bg-white/5"></div>
+                </div>
+
+                <div class="flex items-start justify-between gap-4">
+                    <div id="id-banco" class="flex items-center gap-3">
+                        <img src="../../assets/SVG/tarjetas/noun_cardchip_2332267.svg" alt="Chip de la tarjeta"
+                            class="w-11 rounded-md bg-white/90 p-1.5">
+                        <h3 class="text-lg font-bold tracking-wide">Iguana Bank</h3>
+                    </div>
+                    <span class="rounded-pill border border-white/20 px-3 py-1 text-xs font-semibold uppercase tracking-[0.18em] text-white/75">Débito</span>
+                </div>
+
+                <div>
+                    <p class="mb-2 text-xs font-medium uppercase tracking-[0.2em] text-white/60">Número de tarjeta</p>
+                    <p id="numero-tarjeta" class="font-mono text-base tracking-widest whitespace-nowrap sm:text-2xl">•••• •••• •••• 0000</p>
+                </div>
+
+                <div class="flex flex-wrap items-end justify-between gap-x-8 gap-y-4">
+                    <div id="apodo-espacio">
+                        <span id="apodo" class="text-sm font-semibold uppercase tracking-[0.12em]">Apodo</span>
+                    </div>
+                    <div>
+                        <p class="mb-1 text-xs font-medium uppercase tracking-[0.18em] text-white/60">Válida hasta</p>
+                        <span class="font-mono text-sm font-semibold tracking-wider">MM/AA</span>
+                    </div>
+                    <span role="img" aria-label="Pago sin contacto" class="text-white/75">
+                        <svg class="size-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                            stroke-linecap="round" aria-hidden="true">
+                            <path d="M8 9a5 5 0 0 1 0 6M11 6a9 9 0 0 1 0 12M14 3a13 13 0 0 1 0 18" />
+                        </svg>
+                    </span>
+                </div>
+            </article>
+
+            <article aria-label="Tarjeta credito Iguana Bank"
+                class="credito-acento">
+
+                <div id="circulos" aria-hidden="true" class="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
+                    <div id="circulo1" class="absolute -right-20 -top-32 size-80 rounded-full border border-accent/15 bg-accent/10"></div>
+                    <div id="circulo2" class="absolute -bottom-48 right-16 size-80 rounded-full border border-white/10 bg-white/5"></div>
+                </div>
+
+                <img class="credito-logo" src="../../assets/SVG/logo.svg" alt="Símbolo de Iguana Bank">
+
+                <div class="flex items-start justify-between gap-4">
+                    <div id="id-banco" class="flex items-center gap-3">
+                        <img src="../../assets/SVG/tarjetas/noun_cardchip_2332267.svg" alt="Chip de la tarjeta"
+                            class="w-11 rounded-md bg-white/90 p-1.5">
+                        <h3 class="text-lg font-bold tracking-wide">Iguana Bank</h3>
+                    </div>
+                    <span class="rounded-pill border border-white/20 px-3 py-1 text-xs font-semibold uppercase tracking-[0.18em] text-white/75">Crédito</span>
+                </div>
+
+                <div>
+                    <p class="mb-2 text-xs font-medium uppercase tracking-[0.2em] text-white/60">Número de tarjeta</p>
+                    <p id="numero-tarjeta" class="font-mono text-base tracking-widest whitespace-nowrap sm:text-2xl">•••• •••• •••• 0000s</p>
+                </div>
+
+                <div class="flex flex-wrap items-end justify-between gap-x-8 gap-y-4">
+                    <div id="apodo-espacio">
+                        <span id="apodo" class="text-sm font-semibold uppercase tracking-[0.12em]"><Apodo></Apodo></span>
+                    </div>
+                    <div>
+                        <p class="mb-1 text-xs font-medium uppercase tracking-[0.18em] text-white/60">Válida hasta</p>
+                        <span class="font-mono text-sm font-semibold tracking-wider">MM/AA</span>
+                    </div>
+                    <span role="img" aria-label="Pago sin contacto" class="text-white/75">
+                        <svg class="size-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                            stroke-linecap="round" aria-hidden="true">
+                            <path d="M8 9a5 5 0 0 1 0 6M11 6a9 9 0 0 1 0 12M14 3a13 13 0 0 1 0 18" />
+                        </svg>
+                    </span>
+                </div>
+            </article>
+        </section>
+
+        <section id="resumen-usuario" class="mx-auto w-full max-w-5xl scroll-mt-24 px-6 py-10 sm:px-10 bg-white/5 rounded-card">
+            <div id="resumen-usuario-content" class="flex flex-col items-center gap-6 sm:flex-row sm:items-start sm:justify-between">
+                <div id="ingresos">
+                    <button id="ingresos-button" class="mb-4 rounded-pill bg-accent px-6 py-3 font-semibold text-[#121622] transition-colors hover:bg-accent/70">Ver ingresos</button>
+                    <h2 class="text-lg font-bold text-white">Ingresos</h2>
+                    <div id="ingresos-list" class="flex flex-col gap-2">
+                        <span id="ingreso-1" class="text-2xl font-bold text-white">$0.00</span>
+                        <span id="ingreso-2" class="text-2xl font-bold text-white">$0.00</span>
+                        <span id="ingreso-3" class="text-2xl font-bold text-white">$0.00</span>
+                        <span id="ingreso-4" class="text-2xl font-bold text-white">$0.00</span>
+                    </div>
+                </div>
+                <div id="egresos">
+                    <button id="egresos-button" class="mb-4 rounded-pill bg-accent px-6 py-3 font-semibold text-[#121622] transition-colors hover:bg-accent/70">Ver egresos</button>
+                    <h2 class="text-lg font-bold text-white">Egresos</h2>
+                    <div id="egresos-list" class="flex flex-col gap-2">
+                        <span id="egreso-1" class="text-2xl font-bold text-white">$0.00</span>
+                        <span id="egreso-2" class="text-2xl font-bold text-white">$0.00</span>
+                        <span id="egreso-3" class="text-2xl font-bold text-white">$0.00</span>
+                        <span id="egreso-4" class="text-2xl font-bold text-white">$0.00</span>
+                    </div>
+                </div>
+                <div id="historial">
+                    <button id="historial-button" class="mb-4 rounded-pill bg-accent px-6 py-3 font-semibold text-[#121622] transition-colors hover:bg-accent/70">Ver historial</button>
+                    <h2 class="text-lg font-bold text-white">Historial</h2>
+                    <div id="historial-list">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="navegador" aria-label="Navegación rápida" class="navegador">
+            <details class="navegador__disclosure">
+                <summary class="navegador__trigger">
+                    <span class="sr-only">Mostrar opciones de navegación</span>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" aria-hidden="true">
+                        <path d="M4 6h16M4 12h16M4 18h16" />
+                    </svg>
+                </summary>
+                <nav aria-label="Acciones rápidas" class="navegador__panel">
+                    <a href="#egresos" class="navegador__link">
+                        <img src="../../assets/SVG/elementos/retirar.svg" alt="" aria-hidden="true">
+                        <span>Retirar</span>
+                    </a>
+                    <a href="#historial" class="navegador__link">
+                        <img src="../../assets/SVG/elementos/transferir.svg" alt="" aria-hidden="true">
+                        <span>Transferir</span>
+                    </a>
+                    <a href="#ingresos" class="navegador__link">
+                        <img src="../../assets/SVG/elementos/depositar.svg" alt="" aria-hidden="true">
+                        <span>Depositar</span>
+                    </a>
+                    <a href="#historial" class="navegador__link">
+                        <img src="../../assets/SVG/elementos/historial.svg" alt="" aria-hidden="true">
+                        <span>Historial</span>
+                    </a>
+                    <a href="#espacio-usuario" class="navegador__link">
+                        <img src="../../assets/SVG/elementos/perfil.svg" alt="" aria-hidden="true">
+                        <span>Perfil</span>
+                    </a>
+                </nav>
+            </details>
+        </section>
+
+        <section id="nueva-tarjeta" aria-labelledby="titulo-nueva-tarjeta" class="group/form mx-auto w-full max-w-5xl scroll-mt-24 px-6 py-10 sm:px-10">
+
+    <header class="mb-8">
+        <p class="mb-2 text-sm font-semibold text-accent">Nueva tarjeta</p>
+        <h2 id="titulo-nueva-tarjeta" class="text-3xl font-bold tracking-tight sm:text-4xl">Solicita tu tarjeta</h2>
+        <p class="mt-2 text-muted">Elige el tipo, el color y define tu PIN. Verás cómo queda al instante.</p>
+    </header>
+
+    <div class="grid gap-8 lg:grid-cols-2">
+
+        <form id="form-tarjeta" action="#" method="POST" class="flex flex-col gap-5 rounded-card border border-white/10 bg-surface p-6 sm:p-8">
+
+            <div class="flex flex-col gap-2">
+                <label for="nombre-titular" class="text-sm font-semibold">Nombre del titular</label>
+                <input type="text" id="nombre-titular" name="nombre" placeholder="Ej. Ana Pérez" autocomplete="cc-name"
+                    required
+                    class="w-full rounded-xl border border-white/10 bg-bg px-4 py-3 text-sm text-text placeholder:text-muted/60 focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/40">
+            </div>
+
+            <div class="flex flex-col gap-2">
+                <label for="apodo-tarjeta" class="text-sm font-semibold">
+                    Apodo de la tarjeta <span class="font-normal text-muted">(opcional)</span>
+                </label>
+                <input type="text" id="apodo-tarjeta" name="apodo" maxlength="20" placeholder="Ej. Mi tarjeta del día a día"
+                    class="w-full rounded-xl border border-white/10 bg-bg px-4 py-3 text-sm text-text placeholder:text-muted/60 focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/40">
+            </div>
+
+            <fieldset class="grid grid-cols-2 gap-3">
+                <legend class="mb-2 text-sm font-semibold">Tipo de tarjeta</legend>
+                <label class="cursor-pointer">
+                    <input type="radio" name="tipo" value="debito" id="tipo-debito" class="peer sr-only" checked>
+                    <span class="flex h-full flex-col gap-1 rounded-xl border border-white/10 bg-bg p-4 transition-colors peer-checked:border-accent peer-checked:bg-accent/10 peer-focus-visible:outline-2 peer-focus-visible:outline-accent">
+                        <span class="font-bold">Débito</span>
+                        <span class="text-xs text-muted">Usa el saldo de tu cuenta.</span>
+                    </span>
+                </label>
+                <label class="cursor-pointer">
+                    <input type="radio" name="tipo" value="credito" id="tipo-credito" class="peer sr-only">
+                    <span class="flex h-full flex-col gap-1 rounded-xl border border-white/10 bg-bg p-4 transition-colors peer-checked:border-accent peer-checked:bg-accent/10 peer-focus-visible:outline-2 peer-focus-visible:outline-accent">
+                        <span class="font-bold">Crédito</span>
+                        <span class="text-xs text-muted">Compra ahora, paga en cuotas.</span>
+                    </span>
+                </label>
+            </fieldset>
+
+            <div class="hidden flex-col gap-2 group-has-[#tipo-credito:checked]/form:flex">
+                <label for="fecha-corte" class="text-sm font-semibold">Fecha de corte</label>
+                <select id="fecha-corte" name="fecha_corte"
+                    class="w-full rounded-xl border border-white/10 bg-bg px-4 py-3 text-sm text-text focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/40">
+                    <option value="5">Día 5 de cada mes</option>
+                    <option value="15" selected>Día 15 de cada mes</option>
+                    <option value="25">Día 25 de cada mes</option>
+                </select>
+            </div>
+
+            <fieldset class="grid grid-cols-3 gap-3">
+                <legend class="mb-2 text-sm font-semibold">Color de la tarjeta</legend>
+                <label class="cursor-pointer">
+                    <input type="radio" name="color" value="amarillo" id="color-amarillo" class="peer sr-only" checked>
+                    <span class="flex flex-col items-center gap-2 rounded-xl border border-white/10 bg-bg p-3 text-sm font-semibold transition-colors peer-checked:border-accent peer-checked:bg-accent/10 peer-focus-visible:outline-2 peer-focus-visible:outline-accent">
+                        <span aria-hidden="true" class="size-8 rounded-full border border-white/30 bg-accent"></span>
+                        Amarillo
+                    </span>
+                </label>
+                <label class="cursor-pointer">
+                    <input type="radio" name="color" value="blanco" id="color-blanco" class="peer sr-only">
+                    <span class="flex flex-col items-center gap-2 rounded-xl border border-white/10 bg-bg p-3 text-sm font-semibold transition-colors peer-checked:border-accent peer-checked:bg-accent/10 peer-focus-visible:outline-2 peer-focus-visible:outline-accent">
+                        <span aria-hidden="true" class="size-8 rounded-full border border-white/30 bg-white"></span>
+                        Blanco
+                    </span>
+                </label>
+                <label class="cursor-pointer">
+                    <input type="radio" name="color" value="negro" id="color-negro" class="peer sr-only">
+                    <span class="flex flex-col items-center gap-2 rounded-xl border border-white/10 bg-bg p-3 text-sm font-semibold transition-colors peer-checked:border-accent peer-checked:bg-accent/10 peer-focus-visible:outline-2 peer-focus-visible:outline-accent">
+                        <span aria-hidden="true" class="size-8 rounded-full border border-white/30 bg-black"></span>
+                        Negro
+                    </span>
+                </label>
+            </fieldset>
+
+            <div class="grid gap-5 sm:grid-cols-2">
+                <div class="flex flex-col gap-2">
+                    <label for="pin" class="text-sm font-semibold">PIN de 4 dígitos</label>
+                    <input type="password" id="pin" name="pin" inputmode="numeric" pattern="[0-9]{4}" maxlength="4"
+                        placeholder="••••" autocomplete="off" required
+                        class="w-full rounded-xl border border-white/10 bg-bg px-4 py-3 text-sm tracking-[0.4em] text-text placeholder:tracking-[0.4em] placeholder:text-muted/60 focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/40">
+                </div>
+                <div class="flex flex-col gap-2">
+                    <label for="confirmar-pin" class="text-sm font-semibold">Confirmar PIN</label>
+                    <input type="password" id="confirmar-pin" name="confirmar_pin" inputmode="numeric" pattern="[0-9]{4}"
+                        maxlength="4" placeholder="••••" autocomplete="off" required
+                        class="w-full rounded-xl border border-white/10 bg-bg px-4 py-3 text-sm tracking-[0.4em] text-text placeholder:tracking-[0.4em] placeholder:text-muted/60 focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/40">
+                </div>
+            </div>
+            <p class="-mt-2 text-xs text-muted">No uses fechas de cumpleaños ni números repetidos como 1234 o 0000.</p>
+
+            <p id="form-tarjeta-error" role="alert"
+                class="hidden rounded-xl border border-error/50 bg-error/10 px-4 py-3 text-sm"></p>
+
+            <button type="submit"
+                class="w-full cursor-pointer rounded-pill bg-accent px-6 py-3 text-sm font-bold text-on-accent transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white disabled:cursor-not-allowed disabled:opacity-60">
+                Solicitar tarjeta →
+            </button>
+        </form>
+
+        <div class="flex flex-col items-center gap-4 lg:sticky lg:top-28 lg:self-start">
+            <div aria-hidden="true"
+                class="flex aspect-[1.586/1] w-full max-w-sm flex-col justify-between rounded-card border border-white/10 bg-accent p-6 text-on-accent shadow-2xl shadow-black/40 transition-colors duration-300 group-has-[#color-blanco:checked]/form:bg-white group-has-[#color-negro:checked]/form:bg-black group-has-[#color-negro:checked]/form:text-white">
+                <div class="flex items-start justify-between gap-4">
+                    <span class="text-lg font-bold tracking-wide">Iguana Bank</span>
+                    <span class="text-xs font-semibold uppercase tracking-[0.18em] group-has-[#tipo-credito:checked]/form:hidden">Débito</span>
+                    <span class="hidden text-xs font-semibold uppercase tracking-[0.18em] group-has-[#tipo-credito:checked]/form:inline">Crédito</span>
+                </div>
+                <div>
+                    <div class="mb-4 h-8 w-11 rounded-md border border-current/40"></div>
+                    <p class="font-mono text-base tracking-widest whitespace-nowrap sm:text-xl">•••• •••• •••• 0000</p>
+                </div>
+            </div>
+            <p class="text-sm text-muted">Vista previa de tu tarjeta</p>
+        </div>
+    </div>
+</section>
+    </main>
+
+    <footer class="bg-footer px-6 py-12 sm:px-10 lg:px-20">
+        <div class="mx-auto flex max-w-6xl flex-col items-center gap-8 md:flex-row md:justify-between">
+            <a href="../../index.html#home" class="flex items-center gap-3">
+                <img src="../../assets/SVG/logo.svg" alt="" class="size-6 brightness-0 invert">
+                <span class="text-xl font-black text-accent">Iguana <span class="text-sm font-bold text-white">Bank</span></span>
+            </a>
+
+            <nav aria-label="Pie de página" class="flex gap-6 text-sm font-medium text-muted">
+                <a href="../../index.html#about" class="transition-colors hover:text-accent">Nosotros</a>
+                <a href="../../index.html#products" class="transition-colors hover:text-accent">Productos</a>
+                <a href="../../index.html#benefits" class="transition-colors hover:text-accent">Beneficios</a>
+            </nav>
+
+            <ul class="flex gap-3">
+                <li>
+                    <a href="https://www.instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Instagram"
+                        class="grid size-10 place-items-center rounded-full bg-surface transition-colors hover:bg-accent">
+                        <img src="../../assets/SVG/redes sociales/instagram.svg" alt="" class="size-5 brightness-0 invert">
+                    </a>
+                </li>
+                <li>
+                    <a href="https://whatsapp.com" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"
+                        class="grid size-10 place-items-center rounded-full bg-surface transition-colors hover:bg-accent">
+                        <img src="../../assets/SVG/redes sociales/whatsapp.svg" alt="" class="size-5 brightness-0 invert">
+                    </a>
+                </li>
+                <li>
+                    <a href="https://www.facebook.com" target="_blank" rel="noopener noreferrer" aria-label="Facebook"
+                        class="grid size-10 place-items-center rounded-full bg-surface transition-colors hover:bg-accent">
+                        <img src="../../assets/SVG/redes sociales/facebook.svg" alt="" class="size-5 brightness-0 invert">
+                    </a>
+                </li>
+                <li>
+                    <a href="https://co.linkedin.com" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"
+                        class="grid size-10 place-items-center rounded-full bg-surface transition-colors hover:bg-accent">
+                        <img src="../../assets/SVG/redes sociales/linkedin.svg" alt="" class="size-5 brightness-0 invert">
+                    </a>
+                </li>
+            </ul>
+        </div>
+
+        <p class="mt-10 text-center text-xs text-muted">© 2026 Iguana Bank. Todos los derechos reservados.</p>
+    </footer>
+
+    <script type="module" src="../../js/login/proteccion-dashboard.js"></script>
+</body>
+</html>
