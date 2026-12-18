@@ -93,7 +93,7 @@
     </header>
 
     <main>
-        <section class="flex flex-col mx-auto w-full max-w-5xl px-6 pt-14 pb-6 gap-6 items-center text-justify sm:px-10 lg:pt-20">
+        <section class="flex flex-col mx-auto w-full max-w-3xl px-6 pt-14 pb-6 gap-6 items-center text-justify sm:px-10 lg:pt-10">
             <h1 class="text-center text-4xl font-black text-accent sm:text-5xl lg:text-6xl">Retirar</h1>
             <p class="text-center text-lg font-medium text-muted sm:text-xl lg:text-2xl">Aquí puedes realizar
                 retiros de tu cuenta de Iguana Bank. Ingresa la información requerida y confirma la transacción para
@@ -106,18 +106,19 @@
                 <div id="cuenta" class="flex flex-col gap-4">
                     <h2 class="text-lg font-semibold text-white sm:text-xl lg:text-2xl">Cuenta de origen</h2>
                     <select id="cuenta" name="cuenta" class="bg-surface text-text p-2 border border-white/10 rounded-lg focus:outline-accent">
-                        <option value="">Selecciona una cuenta</option>
+                        <option value="" class="cursor-pointer hover:bg-accent hover:text-bg">Selecciona una cuenta</option>
+                        <option value="1" class="cursor-pointer hover:bg-accent text-bg">Cuenta de ahorros</option>
                     </select>
                 </div>
                 <div class="flex flex-col gap-4">
-                    <label for="monto" class="text-lg font-medium text-muted">Monto a retirar</label>
-                    <input type="text" inputmode="numeric" id="monto" name="monto" placeholder="$ Candidad sin puntos" oninput="this.value = this.value.replace(/[^0-9]/g, '')" class="bg-surface text-text placeholder:text-muted border border-white/10 focus:outline-accent" required>
+                    <label for="monto" class="text-lg font-semibold text-white sm:text-xl lg:text-2xl">Monto a retirar</label>
+                    <input type="text" inputmode="numeric" id="monto" name="monto" pattern="^[1-9][0-9]{4,}$" title="El monto mínimo válido es $10.000" placeholder="$ Candidad sin puntos" oninput="this.value = this.value.replace(/[^0-9]/g, '')" required class="bg-surface text-text p-2 border border-white/10 rounded-lg focus:outline-accent" >
                 </div>
                 <button type="submit" class="mt-6 rounded-xl bg-accent py-3 font-semibold text-surface transition-colors hover:bg-accent/80">Confirmar retiro</button>
             </form>
         </section>
 
-        <section id="codigo-retiro" class="mx-auto hidden w-full max-w-lg px-6 py-10 text-center" aria-labelledby="titulo-codigo" aria-live="polite">
+        <section id="codigo-retiro" class="bg-surface rounded-xl mx-auto hidden w-full max-w-lg px-6 py-15 text-center" aria-labelledby="titulo-codigo" aria-live="polite">
             <h2 id="titulo-codigo" class="text-2xl font-bold text-accent">Código de confirmación</h2>
             <p class="mt-4 text-4xl font-black tracking-[0.3em] text-text" id="numero-codigo"></p>
             <p class="mt-4 text-muted">El código vence en <span id="tiempo-restante"></span>.</p>
