@@ -1,3 +1,4 @@
+const montoInput = document.getElementById('monto');
 const form = document.getElementById("form-retiro");
 const formSection = document.getElementById("retiro-form");
 const codeSection = document.getElementById("codigo-retiro");
@@ -5,6 +6,20 @@ const codeDisplay = document.getElementById("numero-codigo");
 const timeDisplay = document.getElementById("tiempo-restante");
 const expiredMessage = document.getElementById("codigo-expirado");
 const CODE_DURATION_MS = 10 * 60 * 1000;
+
+montoInput.addEventListener('input', function (e) {
+    // 1. Elimina todo lo que no sea un dígito
+    let valorLimpio = e.target.value.replace(/\D/g, '');
+
+    // 2. Si está vacío, deja el campo en blanco
+    if (!valorLimpio) {
+        e.target.value = '';
+        return;
+    }
+
+    // 3. Formatea con puntos de miles (es-CO usa puntos para miles)
+    e.target.value = new Intl.NumberFormat('es-CO').format(valorLimpio);
+});
 
 if (!form || !formSection || !codeSection || !codeDisplay || !timeDisplay || !expiredMessage) {
     throw new Error("No se encontraron los elementos necesarios para confirmar el retiro.");

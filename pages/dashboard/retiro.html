@@ -95,23 +95,23 @@
     <main>
         <section class="flex flex-col mx-auto w-full max-w-5xl px-6 pt-14 pb-6 gap-6 items-center text-justify sm:px-10 lg:pt-20">
             <h1 class="text-center text-4xl font-black text-accent sm:text-5xl lg:text-6xl">Retirar</h1>
-            <p class="max-w-lg text-center text-lg font-medium text-muted sm:text-xl lg:text-2xl">Aquí puedes realizar
+            <p class="text-center text-lg font-medium text-muted sm:text-xl lg:text-2xl">Aquí puedes realizar
                 retiros de tu cuenta de Iguana Bank. Ingresa la información requerida y confirma la transacción para
                 recibir un código de confirmación válido durante 10 minutos.</p>
         </section>
 
         <section id="retiro-form" class="flex flex-col gap-6">
             <!-- Formulario de retiro -->
-            <form id="form-retiro" action="#">
-                <div id="cuenta">
-                    <h2 class="text-lg font-medium text-muted">Cuenta de origen</h2>
-                    <select id="cuenta" name="cuenta" class="bg-surface text-text border border-white/10 focus:outline-accent">
+            <form id="form-retiro" action="#" class="mx-auto flex w-full max-w-lg flex-col bg-surface rounded-xl gap-6 px-6 py-10 sm:px-10">
+                <div id="cuenta" class="flex flex-col gap-4">
+                    <h2 class="text-lg font-semibold text-white sm:text-xl lg:text-2xl">Cuenta de origen</h2>
+                    <select id="cuenta" name="cuenta" class="bg-surface text-text p-2 border border-white/10 rounded-lg focus:outline-accent">
                         <option value="">Selecciona una cuenta</option>
                     </select>
                 </div>
                 <div class="flex flex-col gap-4">
                     <label for="monto" class="text-lg font-medium text-muted">Monto a retirar</label>
-                    <input type="number" id="monto" name="monto" placeholder="0.00" class="bg-surface text-text placeholder:text-muted border border-white/10 focus:outline-accent" required>
+                    <input type="text" inputmode="numeric" id="monto" name="monto" placeholder="$ Candidad sin puntos" oninput="this.value = this.value.replace(/[^0-9]/g, '')" class="bg-surface text-text placeholder:text-muted border border-white/10 focus:outline-accent" required>
                 </div>
                 <button type="submit" class="mt-6 rounded-xl bg-accent py-3 font-semibold text-surface transition-colors hover:bg-accent/80">Confirmar retiro</button>
             </form>
