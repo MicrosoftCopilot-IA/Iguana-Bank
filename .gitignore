@@ -2,5 +2,7 @@ node_modules/
 *.log
 .env
 db-*.json
+data/imagenes/*
+!data/imagenes/.gitkeep
 .DS_Store
 Thumbs.db

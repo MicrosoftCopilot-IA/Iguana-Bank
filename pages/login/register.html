@@ -48,6 +48,19 @@
                         class="w-full rounded-xl border border-white/10 bg-bg px-4 py-3 text-sm text-text placeholder:text-muted/60 focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/40">
                 </div>
 
+                <div class="flex flex-col gap-2 sm:col-span-2">
+                    <label for="imagen-usuario" class="text-sm font-semibold">Foto de perfil <span
+                            class="font-normal text-muted">(opcional)</span></label>
+                    <div class="flex flex-wrap items-center gap-4">
+                        <img id="vista-previa-imagen" alt="Vista previa de la foto de perfil"
+                            class="hidden size-20 rounded-full border border-white/10 object-cover">
+                        <input type="file" id="imagen-usuario" name="imagen" accept="image/jpeg,image/png,image/webp"
+                            aria-describedby="ayuda-imagen-usuario"
+                            class="w-full min-w-0 flex-1 rounded-xl border border-white/10 bg-bg px-4 py-3 text-sm text-text file:mr-4 file:rounded-pill file:border-0 file:bg-accent file:px-4 file:py-2 file:text-sm file:font-semibold file:text-on-accent">
+                    </div>
+                    <p id="ayuda-imagen-usuario" class="text-xs text-muted">JPG, PNG o WebP; máximo 5 MB.</p>
+                </div>
+
                 <div class="flex flex-col gap-2">
                     <label for="cedula" class="text-sm font-semibold">Cédula</label>
                     <input type="text" id="cedula" name="cedula" inputmode="numeric" pattern="[0-9]{5,15}"

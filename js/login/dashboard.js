@@ -1,6 +1,5 @@
 import { getSession } from '../sesion.js';
-
-const API_URL = 'http://localhost:3000';
+import { API_URL } from '../config.js';
 const LOGIN_URL = '../login/login.html';
 
 const THEMES = {
