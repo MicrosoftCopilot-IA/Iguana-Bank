@@ -20,3 +20,19 @@ export const createUser = (user) =>
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(user),
   });
+
+export const uploadUserImage = (image) => {
+  const formData = new FormData();
+  formData.append("imagen", image);
+  return request("/imagenes-usuarios", {
+    method: "POST",
+    body: formData,
+  });
+};
+
+export const deleteUserImage = (imageUrl) => {
+  const filename = imageUrl.split("/").pop();
+  return request(`/imagenes-usuarios/${encodeURIComponent(filename)}`, {
+    method: "DELETE",
+  });
+};

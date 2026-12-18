@@ -4,9 +4,8 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-  "api": "json-server --watch db.json --port 3000"
-}
-  ,
+    "api": "node server.js"
+  },
   "repository": {
     "type": "git",
     "url": "git+https://github.com/MicrosoftCopilot-IA/Iguana-Bank.git"
@@ -21,6 +20,9 @@
   "homepage": "https://github.com/MicrosoftCopilot-IA/Iguana-Bank#readme",
   "devDependencies": {
     "json-server": "0.17.4"
+  },
+  "dependencies": {
+    "express": "^4.22.3",
+    "multer": "^2.5.0"
   }
 }
-

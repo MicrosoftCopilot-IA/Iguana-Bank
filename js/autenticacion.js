@@ -102,6 +102,7 @@ export async function registerUser(data) {
     contrasena: `${toHex(salt)}:${await derivePasswordHash(password, salt)}`,
     rol: "client",
     createdAt: new Date().toISOString(),
+    imagen: data.imageUrl || null,
   });
 }
 
