@@ -1,12 +1,19 @@
-import { getSession } from './session.js';
+import { getSession } from '../session.js';
 
 const API_URL = 'http://localhost:3000';
 const LOGIN_URL = '../../pages/login/login.html';
 
-const THEMES = {
-  amarillo: 'bg-accent text-on-accent',
-  blanco: 'bg-white text-on-accent',
-  negro: 'bg-black text-white'
+const CARD_STYLES = {
+  debito: {
+    amarillo: 'debito-acento',
+    blanco: 'debito-blanca',
+    negro: 'debito-clasica'
+  },
+  credito: {
+    amarillo: 'credito-acento',
+    blanco: 'credito-blanca',
+    negro: 'credito-clasica'
+  }
 };
 
 const WEAK_PINS = [
@@ -23,12 +30,37 @@ const errorBox = document.getElementById('form-tarjeta-error');
 const submitBtn = form.querySelector('button[type="submit"]');
 const submitText = submitBtn.textContent;
 const list = document.getElementById('lista-tarjetas');
+const cardPreview = document.getElementById('tarjeta-preview');
+const previewType = document.getElementById('tipo-tarjeta-preview');
+const previewLogo = document.getElementById('logo-tarjeta-preview');
+const previewNickname = document.getElementById('apodo-tarjeta-preview');
 
 let user = null;
 let cards = [];
 
 const esc = (text) =>
   String(text).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+function cardStyle(type, color) {
+  const styles = CARD_STYLES[type === 'credito' ? 'credito' : 'debito'];
+  return Object.prototype.hasOwnProperty.call(styles, color) ? styles[color] : styles.amarillo;
+}
+
+function updateCardPreview() {
+  const data = new FormData(form);
+  const type = data.get('tipo');
+
+  cardPreview.className = `tarjeta-preview ${cardStyle(type, data.get('color'))}`;
+  previewType.textContent = type === 'credito' ? 'Crédito' : 'Débito';
+  previewLogo.classList.toggle('hidden', type !== 'credito');
+  previewNickname.textContent = String(data.get('apodo') || '').trim() || 'Mi tarjeta';
+}
+
+form.querySelectorAll('input[name="tipo"], input[name="color"]').forEach((input) => {
+  input.addEventListener('change', updateCardPreview);
+});
+document.getElementById('apodo-tarjeta').addEventListener('input', updateCardPreview);
+updateCardPreview();
 
 async function api(path, options = {}) {
   const response = await fetch(`${API_URL}${path}`, {
@@ -74,7 +106,6 @@ function clearError() {
 
 function cardTemplate(card) {
   const isCredit = card.type === 'credito';
-  const theme = THEMES[card.color] ?? THEMES.amarillo;
   const caption = [card.nickname, isCredit && card.cutDay ? `Corte: día ${card.cutDay}` : '']
     .filter(Boolean)
     .map(esc)
@@ -83,13 +114,17 @@ function cardTemplate(card) {
   return `
     <div>
       <article aria-label="Tarjeta ${isCredit ? 'crédito' : 'débito'} Iguana Bank"
-        class="flex aspect-[1.586/1] w-full flex-col justify-between rounded-card border border-white/10 p-6 shadow-2xl shadow-black/40 ${theme}">
+        class="${cardStyle(card.type, card.color)}">
+        ${isCredit ? '<img class="credito-logo" src="../../assets/SVG/logo.svg" alt="" aria-hidden="true">' : ''}
         <div class="flex items-start justify-between gap-4">
-          <h3 class="text-lg font-bold tracking-wide">Iguana Bank</h3>
+          <div class="flex items-center gap-3">
+            <img src="../../assets/SVG/tarjetas/noun_cardchip_2332267.svg" alt=""
+              class="w-11 rounded-md bg-white/90 p-1.5">
+            <h3 class="text-lg font-bold tracking-wide">Iguana Bank</h3>
+          </div>
           <span class="text-xs font-semibold uppercase tracking-[0.18em]">${isCredit ? 'Crédito' : 'Débito'}</span>
         </div>
         <div>
-          <div class="mb-3 h-8 w-11 rounded-md border border-current/40"></div>
           <p class="font-mono text-base tracking-widest whitespace-nowrap sm:text-lg">•••• •••• •••• ${esc(card.number.slice(-4))}</p>
         </div>
         <div class="flex items-end justify-between gap-4">

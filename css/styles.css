@@ -107,7 +107,7 @@
   box-shadow: 0 25px 50px -12px rgb(230 255 0 / 20%);
 }
 
-.debita-acento *:not(img) {
+.debito-acento *:not(img) {
   color: #121622;
 }
 
@@ -222,9 +222,9 @@
   opacity: 0.2;
 }
 
-.credito-clasica > :not(#circulos):not(.credito-logo),
-.credito-blanca > :not(#circulos):not(.credito-logo),
-.credito-acento > :not(#circulos):not(.credito-logo) {
+.credito-clasica > :not(#circulos):not(.card-circles):not(.credito-logo),
+.credito-blanca > :not(#circulos):not(.card-circles):not(.credito-logo),
+.credito-acento > :not(#circulos):not(.card-circles):not(.credito-logo) {
   position: relative;
   z-index: 1;
 }
@@ -340,4 +340,15 @@
 .navegador__link:hover img,
 .navegador__link:focus-visible img {
   filter: brightness(0) saturate(100%) invert(91%) sepia(92%) saturate(1157%) hue-rotate(2deg) brightness(105%) contrast(106%);
+}
+
+.tarjeta-preview {
+  max-width: 24rem;
+  margin: 0 auto;
+}
+
+#lista-tarjetas .credito-clasica,
+#lista-tarjetas .credito-blanca,
+#lista-tarjetas .credito-acento {
+  margin-top: 0;
 }
