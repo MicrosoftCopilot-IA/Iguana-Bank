@@ -11,6 +11,18 @@
       "rol": "client",
       "createdAt": "2026-12-18T21:28:52.823Z",
       "id": 1
+    },
+    {
+      "nombre": "Cristian Sierra",
+      "documento": "1013266151",
+      "fecha-nacimiento": "2007-12-21",
+      "edad": 18,
+      "celular": "3104746647",
+      "email": "cristian.sierra.hi@gmail.com",
+      "contrasena": "b1df38312c6eee2fee7c0b9603919f44:e526d53f29a3ee3265ca9dcf5a13f885c300a4604b2b6a4bdd1b8ea799b20686",
+      "rol": "client",
+      "createdAt": "2026-12-18T21:41:32.505Z",
+      "id": 2
     }
   ],
   "cuentas": [],
@@ -29,6 +41,48 @@
       "status": "active",
       "createdAt": "2026-12-18T21:36:58.123Z",
       "id": 1
+    },
+    {
+      "userId": 2,
+      "holder": "Cristian Sierra",
+      "nickname": "Sierra",
+      "type": "debito",
+      "color": "amarillo",
+      "cutDay": null,
+      "number": "1532124892646373",
+      "expiresAt": "12/31",
+      "pin": "74e70910949899071b1eb8b17993808a5f829c481dbc72a64aa9a1678a05106b",
+      "status": "active",
+      "createdAt": "2026-12-18T21:42:02.869Z",
+      "id": 2
+    },
+    {
+      "userId": 2,
+      "holder": "Cristian Sierra",
+      "nickname": "Hola",
+      "type": "credito",
+      "color": "amarillo",
+      "cutDay": 15,
+      "number": "9298887671521852",
+      "expiresAt": "12/31",
+      "pin": "74e70910949899071b1eb8b17993808a5f829c481dbc72a64aa9a1678a05106b",
+      "status": "active",
+      "createdAt": "2026-12-18T21:44:28.343Z",
+      "id": 3
+    },
+    {
+      "userId": 2,
+      "holder": "Cristian Sierra",
+      "nickname": "11",
+      "type": "debito",
+      "color": "negro",
+      "cutDay": null,
+      "number": "8411961647855420",
+      "expiresAt": "12/31",
+      "pin": "52a6eb687cd22e80d3342eac6fcc7f2e19209e8f83eb9b82e81c6f3e6f30743b",
+      "status": "active",
+      "createdAt": "2026-12-18T21:45:39.925Z",
+      "id": 4
     }
   ]
 }

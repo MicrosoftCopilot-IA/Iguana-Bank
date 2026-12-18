@@ -1,5 +1,6 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -8,24 +9,126 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&display=swap" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&display=swap"
+        rel="stylesheet">
     <!--Titulo-->
     <link href="https://fonts.googleapis.com/css2?family=Bungee&display=swap" rel="stylesheet">
 
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
     <script>
-    fetch('css/styles.css')
-        .then((res) => res.text())
-        .then((css) => {
-        const style = document.createElement('style');
-        style.type = 'text/tailwindcss';
-        style.textContent = css;
-        document.head.appendChild(style);
-        });
+        fetch('../../css/styles.css')
+            .then((res) => res.text())
+            .then((css) => {
+                const style = document.createElement('style');
+                style.type = 'text/tailwindcss';
+                style.textContent = css;
+                document.head.appendChild(style);
+            });
     </script>
 </head>
 
-<body>
-    
+<body class="bg-bg text-text font-sans antialiased">
+    <header class="group sticky top-0 z-50 border border-white/10 bg-bg/80 backdrop-blur md:rounded-b-2xl">
+
+        <input type="checkbox" id="menu-toggle" class="sr-only" aria-label="Abrir o cerrar menú" />
+
+        <div class="flex h-20 items-center justify-between">
+
+            <div class="flex items-center gap-3 px-6 sm:px-10 lg:px-20">
+                <img src="../../assets/SVG/logo.svg" alt="" class="h-10 w-10 brightness-0 invert sm:h-12 sm:w-12" />
+                <a href="../pages/index.html#home"
+                    class="text-2xl font-black text-accent transition-colors duration-300 hover:text-white">
+                    Iguana <span class="text-sm font-bold text-text">Bank</span>
+                </a>
+            </div>
+
+            <nav aria-label="Principal"
+                class="hidden flex-1 items-center justify-end gap-7 text-sm font-medium lg:flex">
+                <a href="dashboard.html"
+                    class="border-b-2 border-transparent pb-1.5 font-semibold text-muted transition-colors hover:border-accent hover:text-accent">Dashboard</a>
+                <a href="#ayuda"
+                    class="border-b-2 border-transparent pb-1.5 font-semibold text-muted transition-colors hover:border-accent hover:text-accent">¿Necesitas ayuda?</a>
+
+                <div class="flex h-20">
+                    <a href="../pages/login.html"
+                        class="flex items-center bg-surface px-6 font-semibold text-text transition-colors hover:bg-surface/70">Cerrar
+                        sesión</a>
+                </div>
+            </nav>
+
+            <label for="menu-toggle"
+                class="mr-6 grid size-11 cursor-pointer place-items-center rounded-full text-text transition-colors hover:bg-surface group-has-focus-visible:outline-2 group-has-focus-visible:outline-accent sm:mr-10 lg:hidden">
+                <span class="sr-only">Menú</span>
+                <svg class="size-6 group-has-checked:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                    stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                    <path d="M4 7h16M4 12h16M4 17h16" />
+                </svg>
+                <svg class="hidden size-6 group-has-checked:block" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                    stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                    <path d="M6 6l12 12M18 6L6 18" />
+                </svg>
+            </label>
+        </div>
+
+        <nav aria-label="Menú móvil"
+            class="absolute inset-x-0 top-full hidden border-t border-white/10 bg-bg px-6 py-6 group-has-checked:block sm:px-10 md:rounded-b-2xl lg:group-has-checked:hidden">
+            <ul class="flex flex-col gap-1 text-base font-semibold">
+                <li><a href="#t-debito"
+                        class="block rounded-xl px-4 py-3 text-muted transition-colors hover:bg-surface hover:text-accent">Mis
+                        tarjetas</a></li>
+                <li><a href="#creditos"
+                        class="block rounded-xl px-4 py-3 text-muted transition-colors hover:bg-surface hover:text-accent">Mis
+                        créditos</a></li>
+                <li><a href="#bolsillos"
+                        class="block rounded-xl px-4 py-3 text-muted transition-colors hover:bg-surface hover:text-accent">Mis
+                        bolsillos</a></li>
+            </ul>
+
+            <div class="mt-4 border-t border-white/10 pt-6">
+                <a href="../pages/login.html"
+                    class="block rounded-pill bg-surface px-6 py-3 text-center font-semibold text-text transition-colors hover:bg-surface/70">Cerrar
+                    sesión</a>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section class="flex flex-col mx-auto w-full max-w-3xl px-6 pt-14 pb-6 gap-6 items-center text-justify sm:px-10 lg:pt-10">
+            <h1 class="text-center text-4xl font-black text-accent sm:text-5xl lg:text-6xl">Retirar</h1>
+            <p class="text-center text-lg font-medium text-muted sm:text-xl lg:text-2xl">Aquí puedes realizar
+                retiros de tu cuenta de Iguana Bank. Ingresa la información requerida y confirma la transacción para
+                recibir un código de confirmación válido durante 10 minutos.</p>
+        </section>
+
+        <section id="retiro-form" class="flex flex-col gap-6">
+            <!-- Formulario de retiro -->
+            <form id="form-retiro" action="#" class="mx-auto flex w-full max-w-lg flex-col bg-surface rounded-xl gap-6 px-6 py-10 sm:px-10">
+                <div id="cuenta" class="flex flex-col gap-4">
+                    <h2 class="text-lg font-semibold text-white sm:text-xl lg:text-2xl">Cuenta de origen</h2>
+                    <select id="cuenta" name="cuenta" class="bg-surface text-text p-2 border border-white/10 rounded-lg focus:outline-accent">
+                        <option value="" class="cursor-pointer hover:bg-accent hover:text-bg">Selecciona una cuenta</option>
+                        <option value="1" class="cursor-pointer hover:bg-accent text-bg">Cuenta de ahorros</option>
+                    </select>
+                </div>
+                <div class="flex flex-col gap-4">
+                    <label for="monto" class="text-lg font-semibold text-white sm:text-xl lg:text-2xl">Monto a retirar</label>
+                    <input type="text" inputmode="numeric" id="monto" name="monto" pattern="^[1-9][0-9]{4,}$" title="El monto mínimo válido es $10.000" placeholder="$ Candidad sin puntos" oninput="this.value = this.value.replace(/[^0-9]/g, '')" required class="bg-surface text-text p-2 border border-white/10 rounded-lg focus:outline-accent" >
+                </div>
+                <button type="submit" class="mt-6 rounded-xl bg-accent py-3 font-semibold text-surface transition-colors hover:bg-accent/80">Confirmar retiro</button>
+            </form>
+        </section>
+
+        <section id="codigo-retiro" class="bg-surface rounded-xl mx-auto hidden w-full max-w-lg px-6 py-15 text-center" aria-labelledby="titulo-codigo" aria-live="polite">
+            <h2 id="titulo-codigo" class="text-2xl font-bold text-accent">Código de confirmación</h2>
+            <p class="mt-4 text-4xl font-black tracking-[0.3em] text-text" id="numero-codigo"></p>
+            <p class="mt-4 text-muted">El código vence en <span id="tiempo-restante"></span>.</p>
+        </section>
+
+        <p id="codigo-expirado" class="mx-auto hidden w-full max-w-lg px-6 py-4 text-center text-muted" role="status">
+            El código expiró. Puedes solicitar uno nuevo.
+        </p>
+    </main>
+    <script type="module" src="../../js/dashboard/retiro.js"></script>
 </body>
+
 </html>
