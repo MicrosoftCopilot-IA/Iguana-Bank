@@ -376,3 +376,10 @@
 .tarjeta-preview.card-preview-negro *:not(img) {
   color: #fff;
 }
+
+@media print {
+  body * { visibility: hidden; }
+  #comprobante, #comprobante * { visibility: visible; color: #000 !important; }
+  #comprobante { position: absolute; top: 0; left: 0; width: 100%; background: #fff !important; border: 0 !important; }
+  #comprobante .no-print { display: none !important; }
+}

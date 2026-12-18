@@ -16,9 +16,13 @@ const inputMonto = document.getElementById('monto');
 const inputConcepto = document.getElementById('concepto');
 const errorBox = document.getElementById('form-transferencia-error');
 const submitBtn = form.querySelector('button[type="submit"]');
+const comprobante = document.getElementById('comprobante');
+const comprobanteDatos = document.getElementById('comprobante-datos');
+const btnImprimir = document.getElementById('btn-imprimir');
+const btnNueva = document.getElementById('btn-nueva');
 
 let user = null;
-let accounts = []; 
+let accounts = [];   
 let destination = null; 
 
 const esc = (text) =>
@@ -209,6 +213,7 @@ async function executeTransfer({ from, to, toName, amount, concept }) {
     });
   } catch (error) {
     console.error(error);
+    // Intenta devolver los saldos a como estaban
     if (credited) await patchBalance(to.id, toBalance).catch(() => {});
     if (debited) await patchBalance(from.id, fromBalance).catch(() => {});
     throw new Error('No pudimos completar la transferencia. Revisa tu saldo e inténtalo de nuevo.');
@@ -239,18 +244,35 @@ function summaryHTML({ from, dest, amount, concept }) {
   ]);
 }
 
-function receiptHTML(r) {
+function receiptRows(r) {
   const date = new Intl.DateTimeFormat('es-CO', { dateStyle: 'long', timeStyle: 'short' }).format(new Date(r.createdAt));
-  return detailRows([
+  return [
     ['Referencia', r.reference],
     ['Fecha', date],
+    ['Estado', 'Exitosa'],
     ['Cuenta origen', `${TYPE_LABELS[r.from.type] ?? 'Cuenta'} •••• ${last4(r.from.number)}`],
     ['Para', r.toName],
     ['Cuenta destino', `•••• ${last4(r.to.number)}`],
     ['Concepto', r.concept || '—'],
     ['Monto enviado', money(r.amount), true],
     ['Saldo disponible', money(r.balanceAfter)]
-  ]);
+  ];
+}
+
+function showReceipt(receipt) {
+  comprobanteDatos.innerHTML = receiptRows(receipt)
+    .map(
+      ([label, value, highlight]) => `
+      <div class="flex justify-between gap-4 border-b border-white/10 pb-3">
+        <dt class="text-muted">${esc(label)}</dt>
+        <dd class="text-right font-semibold ${highlight ? 'text-accent' : ''}">${esc(value)}</dd>
+      </div>`
+    )
+    .join('');
+  form.classList.add('hidden');
+  comprobante.classList.remove('hidden');
+  comprobante.focus();
+  comprobante.scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
 
 selectOrigen.addEventListener('change', updateBalanceHint);
@@ -321,17 +343,18 @@ form.addEventListener('submit', async (event) => {
     destination = null;
     hideDestinationMessage();
 
-    await Swal.fire({
-      ...theme,
-      title: 'Transferencia exitosa',
-      icon: 'success',
-      html: receiptHTML(receipt),
-      confirmButtonText: 'Listo',
-      confirmButtonColor: '#00B37A'
-    });
+    showReceipt(receipt);
   } finally {
     submitBtn.disabled = false;
   }
+});
+
+btnImprimir.addEventListener('click', () => window.print());
+
+btnNueva.addEventListener('click', () => {
+  comprobante.classList.add('hidden');
+  form.classList.remove('hidden');
+  inputDestino.focus();
 });
 
 async function init() {

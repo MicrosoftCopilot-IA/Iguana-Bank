@@ -25,13 +25,14 @@
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@200..800&display=swap" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Bungee&display=swap" rel="stylesheet">
 </head>
-
+<main>
 <section id="transferencias" aria-labelledby="titulo-transferencias"
     class="mx-auto w-full max-w-5xl scroll-mt-24 px-6 py-10 sm:px-10">
-<a href="dashboard.html"
+    <a href="dashboard.html"
     class="mb-6 inline-flex items-center gap-2 rounded-pill bg-surface px-5 py-2.5 text-sm font-semibold transition-colors hover:bg-surface/70 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent">
     <span aria-hidden="true">←</span> Volver al dashboard
 </a>
+
     <header class="mb-8 text-center">
         <p class="mb-2 text-sm font-semibold text-accent">Transferencias</p>
         <h2 id="titulo-transferencias" class="text-3xl font-bold tracking-tight sm:text-4xl">Envía dinero a otra cuenta</h2>
@@ -67,7 +68,7 @@
         <div class="flex flex-col gap-2">
             <label for="monto" class="text-sm font-semibold">Monto a transferir</label>
             <div class="flex overflow-hidden rounded-xl border border-white/10 bg-bg focus-within:border-accent focus-within:ring-2 focus-within:ring-accent/40">
-                <span class="flex items-center border-r border-white/10 px-4 text-sm text-muted">$COP</span>
+                <span class="flex items-center border-r border-white/10 px-4 text-sm text-muted">$ COP</span>
                 <input type="text" id="monto" name="monto" inputmode="numeric" autocomplete="off" placeholder="50.000"
                     class="w-full min-w-0 bg-transparent px-4 py-3 text-sm text-text placeholder:text-muted/60 focus:outline-none">
             </div>
@@ -89,4 +90,32 @@
             Continuar →
         </button>
     </form>
+
+    <article id="comprobante" tabindex="-1" aria-labelledby="titulo-comprobante"
+        class="hidden mx-auto max-w-xl rounded-card border border-white/10 bg-surface p-6 focus:outline-none sm:p-8">
+        <div class="mb-6 text-center">
+            <span aria-hidden="true" class="mx-auto mb-3 grid size-14 place-items-center rounded-full bg-success/15 text-2xl font-bold text-success">✓</span>
+            <h3 id="titulo-comprobante" class="text-2xl font-bold">Transferencia exitosa</h3>
+            <p class="mt-1 text-sm text-muted">Iguana Bank · Comprobante de transferencia</p>
+        </div>
+
+        <dl id="comprobante-datos" class="space-y-3 text-sm"></dl>
+
+        <div class="no-print mt-8 flex flex-col gap-3 sm:flex-row">
+            <button type="button" id="btn-imprimir"
+                class="flex-1 cursor-pointer rounded-pill bg-accent px-6 py-3 text-sm font-bold text-on-accent transition-opacity hover:opacity-90">
+                Imprimir comprobante
+            </button>
+            <button type="button" id="btn-nueva"
+                class="flex-1 cursor-pointer rounded-pill bg-bg px-6 py-3 text-sm font-semibold transition-colors hover:bg-bg/60">
+                Nueva transferencia
+            </button>
+        </div>
+        <a href="dashboard.html"
+            class="no-print mt-3 block rounded-pill px-6 py-3 text-center text-sm font-semibold text-muted transition-colors hover:text-accent">
+            Volver al dashboard
+        </a>
+    </article>
 </section>
+    
+</main>
