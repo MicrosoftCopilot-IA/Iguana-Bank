@@ -1,61 +1,131 @@
-import { getUsersByEmail, getUsersByDocument, createUser } from "./api.js";
-import { saveSession } from "./session.js";
+import { createUser, getUsers } from "./api.js";
+import { saveSession } from "./sesion.js";
 
-async function hash(text) {
-  const data = new TextEncoder().encode(text);
-  const buffer = await crypto.subtle.digest("SHA-256", data);
-  return [...new Uint8Array(buffer)]
-    .map((b) => b.toString(16).padStart(2, "0"))
-    .join("");
+const PBKDF2_ITERATIONS = 210_000;
+const encoder = new TextEncoder();
+
+function normalizeEmail(email) {
+  return email.trim().toLocaleLowerCase("es");
+}
+
+function normalizePhone(phone) {
+  const digits = phone.replace(/\D/g, "");
+  return digits.length === 12 && digits.startsWith("57") ? digits.slice(2) : digits;
+}
+
+function meetsPasswordRequirements(password) {
+  return password.length >= 8 && /\p{Lu}/u.test(password) && /[\p{P}\p{S}]/u.test(password);
+}
+
+function toHex(bytes) {
+  return Array.from(bytes, (byte) => byte.toString(16).padStart(2, "0")).join("");
+}
+
+async function derivePasswordHash(password, salt) {
+  const key = await crypto.subtle.importKey("raw", encoder.encode(password), "PBKDF2", false, ["deriveBits"]);
+  const bits = await crypto.subtle.deriveBits({
+    name: "PBKDF2",
+    salt,
+    iterations: PBKDF2_ITERATIONS,
+    hash: "SHA-256",
+  }, key, 256);
+  return toHex(new Uint8Array(bits));
+}
+
+function hexToBytes(hex) {
+  if (!/^(?:[0-9a-f]{2})+$/i.test(hex)) throw new Error("La credencial guardada no es válida.");
+  return Uint8Array.from(hex.match(/.{2}/g), (byte) => Number.parseInt(byte, 16));
+}
+
+async function verifyPassword(password, credential) {
+  if (typeof credential !== "string") return false;
+  const [saltHex, savedHash] = credential.split(":");
+  if (!saltHex || !savedHash) return false;
+  return (await derivePasswordHash(password, hexToBytes(saltHex))) === savedHash;
 }
 
 function getAge(birthDate) {
   const [year, month, day] = birthDate.split("-").map(Number);
   const today = new Date();
-  let age = today.getFullYear() - year;
-  const beforeBirthday =
-    today.getMonth() + 1 < month ||
+  const beforeBirthday = today.getMonth() + 1 < month ||
     (today.getMonth() + 1 === month && today.getDate() < day);
-  return beforeBirthday ? age - 1 : age;
+  return today.getFullYear() - year - Number(beforeBirthday);
 }
 
 export async function registerUser(data) {
-  const name = data.name.trim();
-  const document = data.document.trim();
-  const email = data.email.trim().toLowerCase();
-  const phone = data.phone.trim();
+  const nombre = data.name.trim();
+  const documento = data.document.trim();
+  const email = normalizeEmail(data.email);
+  const celular = normalizePhone(data.phone);
   const { birthDate, password } = data;
 
-  if (!name || !document || !email || !phone || !password || !birthDate) {
-    throw new Error("Todos los campos son obligatorios");
+  if (!nombre || !documento || !email || !celular || !birthDate || !password) {
+    throw new Error("Todos los campos son obligatorios.");
   }
-  const [y, m, d] = birthDate.split("-").map(Number);
-  if (new Date(y, m - 1, d) > new Date()) {
-    throw new Error("La fecha de nacimiento no puede ser futura");
+  if (!meetsPasswordRequirements(password)) {
+    throw new Error("La contraseña debe tener mínimo 8 caracteres, una letra mayúscula y un signo especial.");
   }
-  if (getAge(birthDate) < 18) {
-    throw new Error("Eres menor de edad. Acércate a la oficina más cercana para recibir asesoría");
+  if (!/^\d{10}$/.test(celular)) {
+    throw new Error("El celular debe tener exactamente 10 dígitos.");
   }
-  if ((await getUsersByEmail(email)).length) {
-    throw new Error("Ese correo ya está registrado");
+  const birthDateValue = new Date(`${birthDate}T00:00:00`);
+  if (Number.isNaN(birthDateValue.getTime())) {
+    throw new Error("La fecha de nacimiento no es válida.");
   }
-  if ((await getUsersByDocument(document)).length) {
-    throw new Error("Ese documento ya está registrado");
+  if (birthDateValue > new Date()) {
+    throw new Error("La fecha de nacimiento no puede ser futura.");
+  }
+  const edad = getAge(birthDate);
+  if (edad < 18) {
+    throw new Error("Debes ser mayor de edad para crear una cuenta.");
   }
 
+  const users = await getUsers();
+  if (users.some((user) => normalizeEmail(user.email) === email)) {
+    throw new Error("Este correo ya está registrado.");
+  }
+  if (users.some((user) => user.documento === documento)) {
+    throw new Error("Ya existe una cuenta con esta cédula.");
+  }
+  if (users.some((user) => normalizePhone(user.celular) === celular)) {
+    throw new Error("Ya existe una cuenta con este celular.");
+  }
+
+  const salt = crypto.getRandomValues(new Uint8Array(16));
   return createUser({
-    name, document, birthDate, email, phone,
-    password: await hash(password),
-    role: "client",
+    nombre,
+    documento,
+    "fecha-nacimiento": birthDate,
+    edad,
+    celular,
+    email,
+    contrasena: `${toHex(salt)}:${await derivePasswordHash(password, salt)}`,
+    rol: "client",
     createdAt: new Date().toISOString(),
   });
 }
 
-export async function login(email, password) {
-  const [user] = await getUsersByEmail(email.trim().toLowerCase());
-  if (!user || user.password !== (await hash(password))) {
-    throw new Error("Correo o contraseña incorrectos");
+export async function login(identifier, password) {
+  const normalizedIdentifier = identifier.trim();
+  const isEmail = normalizedIdentifier.includes("@");
+  const normalizedEmail = normalizeEmail(normalizedIdentifier);
+  const normalizedPhone = normalizePhone(normalizedIdentifier);
+
+  if (!isEmail && !/^\d{10}$/.test(normalizedPhone)) {
+    throw new Error("Ingresa un correo válido o un celular de 10 dígitos.");
   }
-  saveSession(user);
+
+  const users = await getUsers();
+  const user = users.find((candidate) =>
+    isEmail
+      ? normalizeEmail(candidate.email) === normalizedEmail
+      : normalizePhone(candidate.celular) === normalizedPhone
+  );
+
+  if (!user || !(await verifyPassword(password, user.contrasena))) {
+    throw new Error("Correo o celular y contraseña incorrectos.");
+  }
+
+  saveSession({ id: user.id, name: user.nombre, role: user.rol || "client" });
   return user;
 }
